@@ -21,7 +21,7 @@ const bubbles = [
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" data-liminal-mode="atrium">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -38,6 +38,16 @@ const bubbles = [
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('liminal-mode');
+        if (saved === 'atrium' || saved === 'poolrooms' || saved === 'solarium') {
+          document.documentElement.dataset.liminalMode = saved;
+        }
+      } catch {
+        // Ignore storage restrictions and keep default atrium daylight mode.
+      }
+    </script>
   </head>
   <body class="antialiased">
     <a
@@ -57,14 +67,14 @@ const bubbles = [
         >
           <defs>
             <linearGradient id="ambientRibbonCyan" x1="0%" y1="20%" x2="100%" y2="75%">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34" />
-              <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.34" />
+              <stop offset="0%" style="stop-color: var(--ribbon-a-1)" stop-opacity="0.34" />
+              <stop offset="52%" style="stop-color: var(--ribbon-a-2)" stop-opacity="0.72" />
+              <stop offset="100%" style="stop-color: var(--ribbon-a-3)" stop-opacity="0.34" />
             </linearGradient>
             <linearGradient id="ambientRibbonEco" x1="100%" y1="10%" x2="0%" y2="85%">
-              <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.24" />
-              <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.52" />
-              <stop offset="100%" stop-color="#86EFAC" stop-opacity="0.32" />
+              <stop offset="0%" style="stop-color: var(--ribbon-b-1)" stop-opacity="0.24" />
+              <stop offset="50%" style="stop-color: var(--ribbon-b-2)" stop-opacity="0.52" />
+              <stop offset="100%" style="stop-color: var(--ribbon-b-3)" stop-opacity="0.32" />
             </linearGradient>
           </defs>
 

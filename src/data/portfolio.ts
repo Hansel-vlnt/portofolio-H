@@ -1,5 +1,8 @@
+export type LiminalMode = 'atrium' | 'poolrooms' | 'solarium';
+
 export interface AiProject {
   id: 'bludai' | 'ag-mcp-local-llm' | 'mata-mata' | 'face-recog';
+  code: string;
   name: string;
   category: string;
   summary: string;
@@ -15,21 +18,78 @@ export interface StackRow {
   items: string[];
 }
 
+export interface LiminalRoom {
+  id: LiminalMode;
+  label: string;
+  shortLabel: string;
+  windowTitle: string;
+  coordinate: string;
+  caption: string;
+  reference: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export interface DesignReference {
+  niche: string;
+  source: string;
+  application: string;
+}
+
 export const PROFILE = {
   fullName: 'Hansel Valent Evanthe',
   handle: 'Hansel-vlnt',
   role: 'AI Engineer',
   focus: 'Multi-Agent Systems, Local LLM & Computer Vision',
   institution: 'Universitas Negeri Medan (UNIMED)',
+  location: 'Medan, Indonesia',
+  coordinates: '3.5952° N, 98.6722° E',
   bio: 'Membangun orkestrasi agen otonom, jembatan protokol inferensi GPU lokal, dan sistem pengenalan biometrik berbasis deep learning.',
   githubUrl: 'https://github.com/Hansel-vlnt',
   portfolioRepoUrl: 'https://github.com/Hansel-vlnt/portofolio-H',
   avatarUrl: 'https://avatars.githubusercontent.com/u/178561939?v=4',
 };
 
+export const LIMINAL_ROOMS: LiminalRoom[] = [
+  {
+    id: 'atrium',
+    label: 'Atrium 15:00',
+    shortLabel: 'Atrium',
+    windowTitle: 'atrium-1500.vista',
+    coordinate: 'SECTOR 00 · SKYBRIDGE',
+    caption: 'Lorong kaca lengkung dan kanal air tenang menuju cakrawala padang hijau pada cahaya siang abadi 15:00.',
+    reference: 'Frutiger Aero × Salk Institute Water Channel',
+    imageSrc: '/images/atrium-hero.jpg',
+    imageAlt: 'Jembatan kaca lengkung kosong yang menghadap perbukitan hijau dengan kanal air di tengah lantai travertine putih',
+  },
+  {
+    id: 'poolrooms',
+    label: 'Poolrooms',
+    shortLabel: 'Poolrooms',
+    windowTitle: 'poolrooms-aqua.vista',
+    coordinate: 'SECTOR 01 · NATATORIUM',
+    caption: 'Ruang kolam keramik putih berarkade di bawah skylight difus dengan pantulan kaustik air cyan yang hening.',
+    reference: 'Helvetica Aqua Aero × Dream Pools',
+    imageSrc: '/images/poolroom-stage.jpg',
+    imageAlt: 'Interior kolam renang minimalis berkeramik putih bersih dengan lengkungan arsitektur dan cahaya siang di atas air biru pucat',
+  },
+  {
+    id: 'solarium',
+    label: 'Solarium',
+    shortLabel: 'Solarium',
+    windowTitle: 'solarium-horizon.vista',
+    coordinate: 'SECTOR 02 · CONSERVATORY',
+    caption: 'Paviliun kaca konservatori yang terbuka ke kolam refleksi tanpa tepi pada peralihan cahaya sore hangat.',
+    reference: 'Kenopsia × Frutiger Eco Horizon',
+    imageSrc: '/images/solarium-horizon.jpg',
+    imageAlt: 'Paviliun kaca putih minimalis kosong menghadap kolam refleksi tenang dan perbukitan hijau di bawah langit sore lembut',
+  },
+];
+
 export const AI_PROJECTS: AiProject[] = [
   {
     id: 'bludai',
+    code: 'EXP-01',
     name: 'Bludai',
     category: 'Multi-Agent Orchestration',
     summary:
@@ -49,6 +109,7 @@ export const AI_PROJECTS: AiProject[] = [
   },
   {
     id: 'ag-mcp-local-llm',
+    code: 'EXP-02',
     name: 'ag-mcp-local-llm',
     category: 'LLM Infrastructure & MCP',
     summary:
@@ -68,6 +129,7 @@ export const AI_PROJECTS: AiProject[] = [
   },
   {
     id: 'mata-mata',
+    code: 'EXP-03',
     name: 'mata-mata',
     category: 'Biometric Deep Learning',
     summary:
@@ -86,6 +148,7 @@ export const AI_PROJECTS: AiProject[] = [
   },
   {
     id: 'face-recog',
+    code: 'EXP-04',
     name: 'face-recog-Huggingface',
     category: 'Computer Vision',
     summary:
@@ -116,5 +179,28 @@ export const STACK_ROWS: StackRow[] = [
   {
     label: 'Languages & Tooling',
     items: ['Python', 'Astral uv', 'httpx', 'TypeScript', 'React', 'Astro', 'Git'],
+  },
+];
+
+export const DESIGN_REFERENCES: DesignReference[] = [
+  {
+    niche: 'Poolcore & Dream Pools',
+    source: 'Jared Pike · Indoor Natatorium',
+    application: 'Palet keramik putih-cyan, lengkungan skylight difus, dan lapisan kaustik air hening tanpa unsur horor.',
+  },
+  {
+    niche: 'Helvetica Aqua Aero',
+    source: 'CARI · Frutiger Aero Subgenre',
+    application: 'Kaca akrilik optik, gelembung embun tipis, dan refleksi specular split-horizon pada setiap tombol gel.',
+  },
+  {
+    niche: 'Non-Places & Signage',
+    source: 'Marc Augé · CDG Terminal 1 (Adrian Frutiger)',
+    application: 'Penanda ambang monospace 00-03 dan jam lokal WIB yang terinspirasi tata ruang terminal transit.',
+  },
+  {
+    niche: 'Intentional Threshold Void',
+    source: 'Salk Institute (Louis Kahn) · Dreamcore Archive',
+    application: 'Kanal air menuju cakrawala terbuka dan pengalih suasana ruang Atrium 15:00, Poolrooms, serta Solarium.',
   },
 ];

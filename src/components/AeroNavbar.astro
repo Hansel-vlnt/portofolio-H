@@ -4,6 +4,7 @@ import { PROFILE } from '../data/portfolio';
 const navItems = [
   { href: '#karya', label: 'Karya AI' },
   { href: '#stack', label: 'Stack' },
+  { href: '#referensi', label: 'Referensi' },
   { href: '#kontak', label: 'Kontak' },
 ];
 ---
@@ -11,7 +12,7 @@ const navItems = [
 <header class="aero-dock-header fixed top-0 inset-x-0 z-40">
   <div
     aria-hidden="true"
-    class="aero-dock-sheen pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#38BDF8] via-[#22C55E] to-[#38BDF8]"
+    class="aero-dock-sheen pointer-events-none absolute inset-x-0 bottom-0 h-[2px]"
   ></div>
 
   <nav
@@ -24,12 +25,12 @@ const navItems = [
     >
       <span
         aria-hidden="true"
-        class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-[#3898EC] shadow-inner"
-        style="background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #7DD3FC 28%, #0284C7 70%, #035388 100%);"
+        class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-white/85 shadow-inner"
+        style="background: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.45) 0%, var(--cobalt-mid) 36%, var(--cobalt-deep) 74%, var(--cobalt-floor) 100%);"
       >
-        <span class="text-white font-extrabold text-xs tracking-tight">HV</span>
+        <span class="text-white font-extrabold text-xs tracking-tight" style="text-shadow: 0 1px 2px rgba(2, 24, 42, 0.6);">HV</span>
       </span>
-      <span class="font-extrabold text-[0.96rem] text-[#091E36] tracking-tight">
+      <span class="font-extrabold text-[0.96rem] text-[var(--ink-primary)] tracking-tight">
         Hansel Valent
       </span>
     </a>
@@ -41,7 +42,7 @@ const navItems = [
             <li>
               <a
                 href={item.href}
-                class="inline-flex items-center min-h-[44px] px-3.5 rounded-lg text-[0.9rem] font-bold text-[#091E36] hover:bg-white/85 hover:text-[#035388] transition-colors"
+                class="inline-flex items-center min-h-[44px] px-3 rounded-lg text-[0.88rem] font-bold text-[var(--ink-primary)] hover:bg-white/80 hover:text-[var(--accent-link)] transition-colors"
               >
                 {item.label}
               </a>
@@ -101,7 +102,7 @@ const navItems = [
   class="aero-dialog"
 >
   <div class="window-titlebar px-4 py-3 flex items-center justify-between rounded-t-[15px]">
-    <h2 id="mobile-nav-title" class="font-extrabold text-[#091E36] text-base">
+    <h2 id="mobile-nav-title" class="font-extrabold text-[var(--ink-primary)] text-base">
       Menu
     </h2>
     <form method="dialog">
@@ -114,7 +115,7 @@ const navItems = [
     </form>
   </div>
 
-  <div class="p-4 space-y-2 bg-gradient-to-b from-white to-[#F0F8FF] rounded-b-[15px]">
+  <div class="p-4 space-y-2 dialog-body-surface rounded-b-[15px]">
     <ul class="space-y-2" role="list">
       {
         navItems.map((item) => (
@@ -122,7 +123,7 @@ const navItems = [
             <a
               href={item.href}
               data-mobile-nav-link
-              class="flex items-center justify-between min-h-[48px] px-4 rounded-xl font-bold text-[#091E36] bg-white border border-[#7CC2F2] hover:bg-[#E6F4FE] transition-colors"
+              class="flex items-center justify-between min-h-[48px] px-4 rounded-xl font-bold text-[var(--ink-primary)] bg-white/95 border border-[var(--sky-border)] hover:bg-[var(--stage-a)] transition-colors"
             >
               <span>{item.label}</span>
             </a>

@@ -1,10 +1,10 @@
 ---
-import { PROFILE } from '../data/portfolio';
+import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
 ---
 
 <footer
   id="kontak"
-  class="relative z-10 isolate pt-10 sm:pt-14 pb-14 overflow-hidden"
+  class="relative z-10 isolate pt-8 sm:pt-12 pb-14 overflow-hidden"
 >
   <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[6%] bottom-0 -z-10">
     <svg
@@ -15,17 +15,17 @@ import { PROFILE } from '../data/portfolio';
     >
       <defs>
         <linearGradient id="ecoWaterBand" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5" />
-          <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.52" />
+          <stop offset="0%" style="stop-color: var(--horizon-band-a)" stop-opacity="0.5" />
+          <stop offset="50%" style="stop-color: var(--horizon-band-b)" stop-opacity="0.6" />
+          <stop offset="100%" style="stop-color: var(--horizon-band-c)" stop-opacity="0.52" />
         </linearGradient>
         <linearGradient id="ecoMeadowBack" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#22C55E" stop-opacity="0.7" />
-          <stop offset="100%" stop-color="#15803D" stop-opacity="0.66" />
+          <stop offset="0%" style="stop-color: var(--meadow-back-a)" stop-opacity="0.7" />
+          <stop offset="100%" style="stop-color: var(--meadow-back-b)" stop-opacity="0.66" />
         </linearGradient>
         <linearGradient id="ecoMeadowFront" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.76" />
-          <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0.95" />
+          <stop offset="0%" style="stop-color: var(--meadow-front-a)" stop-opacity="0.76" />
+          <stop offset="100%" style="stop-color: var(--meadow-front-b)" stop-opacity="0.95" />
         </linearGradient>
       </defs>
 
@@ -63,9 +63,56 @@ import { PROFILE } from '../data/portfolio';
   </div>
 
   <div class="max-w-5xl mx-auto px-5 space-y-6">
+    <!-- Spatial Aesthetic Reference Colophon -->
+    <section id="referensi" aria-labelledby="referensi-heading" class="space-y-4 pb-2">
+      <div class="space-y-2 max-w-2xl">
+        <p class="threshold-marker">
+          <span>03 / Field Notes · Liminal &amp; Aero Studies</span>
+        </p>
+        <h2 id="referensi-heading" class="heading-section">Referensi Ruang &amp; Visual</h2>
+        <p class="prose-aero">
+          Catatan referensi niche arsitektur liminal dan estetika Web 2.0 yang membentuk arah visual halaman ini.
+        </p>
+      </div>
+
+      <div class="acrylic-plate overflow-hidden">
+        <div class="window-titlebar px-5 py-2.5 flex items-center justify-between gap-2">
+          <span class="font-mono-spec text-xs font-bold text-[var(--ink-primary)]">
+            liminal.refs
+          </span>
+          <span class="font-mono-spec text-xs font-semibold text-[var(--accent-link)]">
+            Daylight · Non-Horror
+          </span>
+        </div>
+
+        <dl class="divide-y divide-[var(--divider-line)]">
+          {
+            DESIGN_REFERENCES.map((ref) => (
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 px-5 sm:px-6 py-3.5 items-baseline">
+                <dt class="md:col-span-4 space-y-0.5">
+                  <div class="font-bold text-sm text-[var(--ink-primary)]">
+                    {ref.niche}
+                  </div>
+                  <div class="font-mono-spec text-[0.72rem] font-semibold text-[var(--accent-link)]">
+                    {ref.source}
+                  </div>
+                </dt>
+                <dd class="md:col-span-8 text-sm font-medium text-[var(--ink-secondary)] leading-relaxed">
+                  {ref.application}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
     <div class="acrylic-plate p-6 sm:p-8">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="space-y-2 max-w-xl">
+          <p class="font-mono-spec text-xs font-bold tracking-wider uppercase text-[var(--accent-link)]">
+            04 / Horizon
+          </p>
           <h2 class="heading-section">
             Tertarik Berdiskusi atau Kolaborasi?
           </h2>
@@ -103,14 +150,14 @@ import { PROFILE } from '../data/portfolio';
       ></p>
     </div>
 
-    <div class="acrylic-plate px-5 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-[#091E36]">
+    <div class="acrylic-plate px-5 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-[var(--ink-primary)]">
       <p>
         {PROFILE.fullName} · {PROFILE.institution}
       </p>
       <div class="flex items-center gap-4">
         <a
           href="#beranda"
-          class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[#035388]"
+          class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[var(--accent-link)]"
         >
           Kembali ke Atas
         </a>
@@ -118,7 +165,7 @@ import { PROFILE } from '../data/portfolio';
           href={PROFILE.portfolioRepoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[#035388]"
+          class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[var(--accent-link)]"
         >
           portofolio-H
         </a>

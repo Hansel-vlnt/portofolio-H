@@ -1,47 +1,37 @@
-# DESIGN.md: Daylight Intelligence (Frutiger Aero x AI Engineering)
+# DESIGN.md: Daylight Threshold (Frutiger Aero × Liminal Architecture × AI Engineering)
 
 ## Identity & Character
 - **Owner:** Hansel Valent Evanthe (`@Hansel-vlnt`), AI Engineer at Universitas Negeri Medan (UNIMED).
-- **Visual Language:** Web 2.0 Optical Gloss & Frutiger Aero (2006 to 2011 Daylight Techno-Naturalism), translated into crisp 2D vector light physics without 3D WebGL overhead.
-- **Core Philosophy:** Optimistic human-nature-machine harmony with disciplined engineering brevity. Intelligent systems are framed through sunlit skies, optical glass bevels, crisp acrylic plates, water refraction, and botanical horizon lines, aligned to a clean `max-w-5xl` spine.
-- **Design Read:** Personal AI Engineering Portfolio Landing Page for technical recruiters, AI leads, and engineering peers, in a CARI-inspired Frutiger Aero / Web 2.0 Optical Gloss style, dial `ENERGY 3 / RHYTHM 3 / MOTION 3`.
+- **Visual Language:** Web 2.0 Optical Gloss & Frutiger Aero (2006 to 2011 Daylight Techno-Naturalism) layered with serene, non-horror **Liminal Space Architecture**: *Poolcore / Dream Pools*, *Helvetica Aqua Aero*, *Kenopsia*, and *CDG Terminal 1* wayfinding signage.
+- **Core Philosophy:** Calm, sunlit thresholds where empty digital rooms frame concrete AI engineering work. No horror tropes, no heavy WebGL, no pulsing biscuit badges, no gradient keyword fills.
 
-## Liveliness Dials
-- `Dial: ENERGY 3 / RHYTHM 3 / MOTION 3`
-- **ENERGY 3 (Bold Artistic Presence):** Sweeping SVG aurora silk ribbons, 2D optical water orbs, bespoke Frutiger Aero vector system illustrations per AI project, split-horizon specular Aqua/Eco chrome, and a botanical horizon panorama at the footer.
-- **RHYTHM 3 (Varied Asymmetric Compositions):** Every section uses a distinct architectural form tailored to its content:
-  1. Docked Edge-to-Edge Aqua Glass Top Bar (`.aero-dock-header` with scroll-linked sheen and ambient motion pause toggle).
-  2. Asymmetric 7/5 Daylight Sculpture Hero + Single-Surface `profile.aero` Bezel.
-  3. Alternating 6/6 Split Showcase Plates (`Bludai` & `ag-mcp-local-llm`) paired with a 2-Column Computer Vision Gallery (`mata-mata` & `face-recog-Huggingface`) and native `<dialog>` technical notes.
-  4. 3-Row Specification Ledger (`TechStack` styled after classic Aqua system sheets).
-  5. Frutiger Eco Botanical Horizon & Direct GitHub/Clipboard Callout.
-- **MOTION 3 (Ambient Frutiger Aero Choreography):** Full-viewport GPU-composited undulating aurora silk ribbons, rising effervescent Aqua water bubbles, gentle footer water-band ripples, scroll-linked depth glide, smooth inertia scrolling via Lenis, and an explicit `Jeda Latar / Putar Latar` pause control alongside `prefers-reduced-motion` opt-in.
+## Niche Liminal References Applied
+1. **Poolcore & Dream Pools (Jared Pike):** Glossy white ceramic arches, shallow cyan water, diffused skylight beams, and slow caustic reflections (`public/images/poolroom-stage.jpg` + `.aperture-caustic-wave`).
+2. **Helvetica Aqua Aero (CARI):** Midpoint between Y2K aquatic translucency and Frutiger Aero split-horizon specular gel buttons and optical dew orbs.
+3. **Non-Places & Terminal Signage (Marc Augé / CDG Terminal 1 by Paul Andreu & Adrian Frutiger):** Monospace threshold markers (`00 / THRESHOLD`, `01 / ARCHIVE`, `02 / SPECIFICATION`, `03 / HORIZON`), Medan coordinates (`3.5952° N, 98.6722° E`), and a quiet live WIB clock.
+4. **Intentional Threshold Void (Salk Institute by Louis Kahn & Luis Barragán):** Framed panoramic skybridge water channel leading straight toward an open horizon (`public/images/atrium-hero.jpg`).
+5. **Atmospheric State Switcher (inspired by The Dreamcore Archive):** Interactive 3-state room toggle (`Atrium 15:00`, `Poolrooms`, `Solarium`) altering CSS custom properties, ambient aurora hues, aperture window photography, and horizon water bands.
 
-## Color System (3 Core + 1 Deliberate Accent, WCAG AA Verified)
-1. **Core 1 - Aero Cobalt & Sky Chrome:**
-   - Deep Cobalt Ink/Chrome: `#035388` / `#0768A6` (Contrast with `#FFFFFF` >= `5.93:1`)
-   - Sky Horizon Tint: `#BAE6FD` to `#E6F4FE`
-2. **Core 2 - Daylight Pearl Base:**
-   - Pure Acrylic Surface: `#FFFFFF`
-   - Ice Canvas Base: `#F2F9FF`
-3. **Core 3 - Deep Aero Slate (Typography):**
-   - Primary Ink: `#091E36` (`16.79:1` on `#FFFFFF`, `14.98:1` on `#E6F4FE`)
-   - Secondary Ink: `#23415F` (`9.40:1` on `#E6F4FE`)
-4. **Deliberate Accent (1) - Frutiger Eco Botanical Emerald:**
-   - Reserved exclusively for the Primary Action Gel CTA, active optical fiber accents, and Eco horizon meadow (`#157A3C` mid-crown to `#116932` base; contrast with `#FFFFFF` >= `5.41:1`).
+## Three Atmospheric Color Systems (WCAG AA Verified)
+1. **Atrium 15:00 (Default):**
+   - Primary Ink `#091E36` · Secondary Ink `#23415F`
+   - Deep Cobalt `#035388` / `#0768A6` · Botanical Emerald CTA `#157A3C` / `#116932`
+   - Daylight Sky Canvas `#D8EFFE` → `#EEF8FF` → `#E2F5EA`
+2. **Poolrooms:**
+   - Primary Ink `#072630` · Secondary Ink `#1E4B59`
+   - Deep Aqua-Slate `#0B5A6F` / `#0E6F88` · Ceramic Teal CTA `#0D6861` / `#0A5852`
+   - Chlorine-Aqua Canvas `#D4EFF3` → `#EDF9FB` → `#D8F0F2`
+3. **Solarium:**
+   - Primary Ink `#1C241B` · Secondary Ink `#3F4B3D`
+   - Slate-Teal `#245263` · Conservatory Green CTA `#175C39` / `#134D2F`
+   - Warm Travertine Ivory Canvas `#EFE7D4` → `#F7F4EB` → `#DFEADD`
 
-## Typography & Written Reasons
+## Typography
 - **Display & Interface Sans:** `'Plus Jakarta Sans', 'Segoe UI', Frutiger, Calibri, sans-serif`
-  - *Reason:* Captures the open humanist geometry of Adrian Frutiger's typefaces and Windows Aero's `Segoe UI` while delivering crisp editorial weight at display sizes.
-- **Technical Specification Mono:** `'JetBrains Mono', Consolas, monospace`
-  - *Reason:* Used strictly for repository paths, Python/MCP package specs, and technical categories to separate machine metadata from concise human prose.
+- **Technical Metadata & Wayfinding Mono:** `'JetBrains Mono', Consolas, monospace`
 
-## Material Dose Caps & Hierarchy Rules
-- **Backdrop Blur Cap (Max 2 Elements):** Applied only to `.aero-dock-header` and `.aero-hero-bezel` to preserve foreground hierarchy and 60fps scroll performance. All other panels use opaque layered acrylic gradients.
-- **Glow Cap (Max 2 Focal Accents):** Reserved for the Hero optical water-orb caustic aura and the Primary Eco Gel CTA shadow.
-- **Border Radius Scale:**
-  - `18px` outer / `12px` inner inset: Hero Showcase Bezel
-  - `14px` / `16px`: Acrylic Content Plates & Dialogs
-  - `10px`: Illustrated Art Stages
-  - `9999px`: Tactile Web 2.0 Gel Action Buttons
-  - `6px`: Read-Only Technical Spec Chips
+## Performance & Accessibility Caps
+- **Backdrop Blur Cap (Max 2 Elements):** Applied strictly to `.aero-dock-header` and `.aero-hero-bezel`.
+- **Compositor-Only Ambient Motion:** `translate`, `scale`, `opacity` only; respects `prefers-reduced-motion` and the `Jeda Latar / Putar Latar` toggle.
+- **Native Dialogs:** Exactly 2 `<dialog closedby="any">` modals (`#mobile-nav-dialog` and `#blueprint-dialog`).
+- **Typographic Hygiene:** Zero em-dash (`\u2014`) characters in rendered HTML.

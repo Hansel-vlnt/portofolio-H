@@ -5,9 +5,12 @@ const featuredProjects = AI_PROJECTS.filter((project) => project.featured);
 const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
 ---
 
-<section id="karya" class="py-12 sm:py-18">
+<section id="karya" class="py-12 sm:py-16">
   <div class="max-w-5xl mx-auto px-5 space-y-8 sm:space-y-10">
-    <div class="space-y-2 max-w-2xl">
+    <div class="space-y-2.5 max-w-2xl">
+      <p class="threshold-marker">
+        <span>01 / Archive · Verified AI Repositories</span>
+      </p>
       <h2 class="heading-section">Karya AI Pilihan</h2>
       <p class="prose-aero">
         Empat repositori rekayasa agen otonom, protokol inferensi lokal, dan visi komputer biometrik.
@@ -19,7 +22,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
         featuredProjects.map((project, index) => {
           const reverseDesktop = index % 2 === 1;
           return (
-            <article class="acrylic-plate p-5 sm:p-7">
+            <article class="acrylic-plate acrylic-plate-interactive p-5 sm:p-7">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 <div
                   class:list={[
@@ -176,10 +179,10 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                             <stop offset="74%" stop-color="#15803D" />
                             <stop offset="100%" stop-color="#0F5326" />
                           </radialGradient>
-                          <radialGradient id="mcpLens" cx="35%" cy="28%" r="68%">
-                            <stop offset="0%" stop-color="#FFFFFF" />
-                            <stop offset="38%" stop-color="#BAE6FD" />
-                            <stop offset="100%" stop-color="#0284C7" />
+                          <radialGradient id="mcpLens" cx="30%" cy="22%" r="74%">
+                            <stop offset="0%" stop-color="#38BDF8" />
+                            <stop offset="42%" stop-color="#0369A1" />
+                            <stop offset="100%" stop-color="#073B61" />
                           </radialGradient>
                         </defs>
 
@@ -275,10 +278,10 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                   ]}
                 >
                   <div class="space-y-1.5">
-                    <p class="font-mono-spec text-xs font-bold text-[#035388]">
-                      {project.category}
+                    <p class="font-mono-spec text-xs font-bold text-[var(--accent-link)]">
+                      {project.code} · {project.category}
                     </p>
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#091E36] tracking-tight">
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] tracking-tight">
                       {project.name}
                     </h3>
                   </div>
@@ -287,12 +290,12 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                     {project.summary}
                   </p>
 
-                  <ul class="space-y-1.5 text-sm font-medium text-[#091E36]">
+                  <ul class="space-y-1.5 text-sm font-medium text-[var(--ink-primary)]">
                     {project.highlights.map((item) => (
                       <li class="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
-                          class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"
+                          class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--dot-accent)] shrink-0"
                         />
                         <span>{item}</span>
                       </li>
@@ -334,7 +337,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {
           visionProjects.map((project) => (
-            <article class="acrylic-plate p-5 sm:p-6 flex flex-col gap-4">
+            <article class="acrylic-plate acrylic-plate-interactive p-5 sm:p-6 flex flex-col gap-4">
               <div class="art-stage p-3 overflow-hidden">
                 {project.id === 'mata-mata' && (
                   <svg
@@ -470,10 +473,10 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
               </div>
 
               <div class="space-y-1.5">
-                <p class="font-mono-spec text-xs font-bold text-[#035388]">
-                  {project.category}
+                <p class="font-mono-spec text-xs font-bold text-[var(--accent-link)]">
+                  {project.code} · {project.category}
                 </p>
-                <h3 class="text-xl font-extrabold text-[#091E36] tracking-tight">
+                <h3 class="text-xl font-extrabold text-[var(--ink-primary)] tracking-tight">
                   {project.name}
                 </h3>
               </div>
@@ -482,12 +485,12 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                 {project.summary}
               </p>
 
-              <ul class="space-y-1.5 text-sm font-medium text-[#091E36]">
+              <ul class="space-y-1.5 text-sm font-medium text-[var(--ink-primary)]">
                 {project.highlights.map((item) => (
                   <li class="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0"
+                      class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--dot-accent)] shrink-0"
                     />
                     <span>{item}</span>
                   </li>
@@ -535,10 +538,10 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
 >
   <div class="window-titlebar px-5 py-3 flex items-center justify-between gap-3 rounded-t-[15px]">
     <div class="min-w-0">
-      <p id="blueprint-dialog-category" class="font-mono-spec text-[0.72rem] font-bold text-[#035388]">
+      <p id="blueprint-dialog-category" class="font-mono-spec text-[0.72rem] font-bold text-[var(--accent-link)]">
         Arsitektur Sistem
       </p>
-      <h3 id="blueprint-dialog-title" class="font-extrabold text-[#091E36] text-lg truncate">
+      <h3 id="blueprint-dialog-title" class="font-extrabold text-[var(--ink-primary)] text-lg truncate">
         Detail Proyek
       </h3>
     </div>
@@ -552,22 +555,22 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
     </form>
   </div>
 
-  <div class="p-5 sm:p-6 space-y-4 bg-gradient-to-b from-white to-[#F4FAFF] rounded-b-[15px]">
+  <div class="p-5 sm:p-6 space-y-4 dialog-body-surface rounded-b-[15px]">
     <p id="blueprint-dialog-summary" class="prose-aero"></p>
 
     <div class="space-y-2">
-      <h4 class="text-xs font-mono-spec font-bold uppercase tracking-wider text-[#035388]">
+      <h4 class="text-xs font-mono-spec font-bold uppercase tracking-wider text-[var(--accent-link)]">
         Alur Teknis
       </h4>
       <ul
         id="blueprint-dialog-notes"
-        class="space-y-2 text-sm font-medium text-[#091E36]"
+        class="space-y-2 text-sm font-medium text-[var(--ink-primary)]"
       ></ul>
     </div>
 
     <div id="blueprint-dialog-stack" class="flex flex-wrap gap-1.5 pt-1"></div>
 
-    <div class="pt-3 border-t border-[#CBE5FA] flex flex-wrap items-center justify-end gap-3">
+    <div class="pt-3 border-t border-[var(--divider-line)] flex flex-wrap items-center justify-end gap-3">
       <a
         id="blueprint-dialog-repo"
         href="https://github.com/Hansel-vlnt"
@@ -608,7 +611,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
       const project = id ? projectMap.get(id) : undefined;
       if (!project || !dialog) return;
 
-      if (catEl) catEl.textContent = project.category;
+      if (catEl) catEl.textContent = `${project.code} · ${project.category}`;
       if (titleEl) titleEl.textContent = project.name;
       if (summaryEl) summaryEl.textContent = project.summary;
       if (repoEl) repoEl.href = project.repoUrl;
@@ -620,7 +623,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
             li.className = 'flex items-start gap-2.5';
             const dot = document.createElement('span');
             dot.setAttribute('aria-hidden', 'true');
-            dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0';
+            dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--dot-accent)] shrink-0';
             const text = document.createElement('span');
             text.textContent = note;
             li.append(dot, text);
