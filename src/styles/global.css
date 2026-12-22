@@ -70,8 +70,9 @@
     --dialog-bottom: #f4faff;
     --backdrop-tint: rgba(9, 30, 54, 0.56);
     --dot-accent: #0284c7;
-    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', Frutiger, Calibri, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Fira Sans', 'Segoe UI', Frutiger, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
   }
 
   html[data-liminal-mode="poolrooms"] {

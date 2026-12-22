@@ -2,9 +2,9 @@
 import { PROFILE } from '../data/portfolio';
 
 const navItems = [
-  { href: '#karya', label: 'Karya AI' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#referensi', label: 'Referensi' },
+  { href: '#karya', label: 'Karya' },
+  { href: '#stack', label: 'Alat' },
+  { href: '#referensi', label: 'Ruang' },
   { href: '#kontak', label: 'Kontak' },
 ];
 ---
@@ -28,9 +28,9 @@ const navItems = [
         class="w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-white/85 shadow-inner"
         style="background: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.45) 0%, var(--cobalt-mid) 36%, var(--cobalt-deep) 74%, var(--cobalt-floor) 100%);"
       >
-        <span class="text-white font-extrabold text-xs tracking-tight" style="text-shadow: 0 1px 2px rgba(2, 24, 42, 0.6);">HV</span>
+        <span class="text-white font-bold text-xs tracking-tight" style="text-shadow: 0 1px 2px rgba(2, 24, 42, 0.6);">HV</span>
       </span>
-      <span class="font-extrabold text-[0.96rem] text-[var(--ink-primary)] tracking-tight">
+      <span class="font-bold text-[0.96rem] text-[var(--ink-primary)] tracking-tight">
         Hansel Valent
       </span>
     </a>
@@ -56,9 +56,10 @@ const navItems = [
           type="button"
           data-toggle-aero-motion
           aria-pressed="false"
+          aria-label="Jeda animasi latar"
           class="gel-btn gel-btn-pearl !min-h-[44px] !py-1.5 !px-3.5 !text-[0.82rem]"
         >
-          <span data-aero-motion-label>Jeda Latar</span>
+          <span data-aero-motion-label>Jeda</span>
         </button>
 
         <a
@@ -102,7 +103,7 @@ const navItems = [
   class="aero-dialog"
 >
   <div class="window-titlebar px-4 py-3 flex items-center justify-between rounded-t-[15px]">
-    <h2 id="mobile-nav-title" class="font-extrabold text-[var(--ink-primary)] text-base">
+    <h2 id="mobile-nav-title" class="font-display font-medium text-[var(--ink-primary)] text-lg">
       Menu
     </h2>
     <form method="dialog">
@@ -123,7 +124,7 @@ const navItems = [
             <a
               href={item.href}
               data-mobile-nav-link
-              class="flex items-center justify-between min-h-[48px] px-4 rounded-xl font-bold text-[var(--ink-primary)] bg-white/95 border border-[var(--sky-border)] hover:bg-[var(--stage-a)] transition-colors"
+              class="flex items-center justify-between min-h-[48px] px-4 rounded-xl font-semibold text-[var(--ink-primary)] bg-white/95 border border-[var(--sky-border)] hover:bg-[var(--stage-a)] transition-colors"
             >
               <span>{item.label}</span>
             </a>
@@ -137,9 +138,10 @@ const navItems = [
         type="button"
         data-toggle-aero-motion
         aria-pressed="false"
+        aria-label="Jeda animasi latar"
         class="w-full gel-btn gel-btn-pearl"
       >
-        <span data-aero-motion-label>Jeda Latar</span>
+        <span data-aero-motion-label>Jeda</span>
       </button>
 
       <a
@@ -148,7 +150,7 @@ const navItems = [
         rel="noopener noreferrer"
         class="w-full gel-btn gel-btn-cobalt"
       >
-        GitHub @{PROFILE.handle}
+        GitHub
       </a>
     </div>
   </div>
@@ -195,8 +197,9 @@ const navItems = [
 
       motionButtons.forEach((btn) => {
         btn.setAttribute('aria-pressed', String(nextPaused));
+        btn.setAttribute('aria-label', nextPaused ? 'Putar animasi latar' : 'Jeda animasi latar');
         const label = btn.querySelector('[data-aero-motion-label]');
-        if (label) label.textContent = nextPaused ? 'Putar Latar' : 'Jeda Latar';
+        if (label) label.textContent = nextPaused ? 'Putar' : 'Jeda';
       });
     });
   });

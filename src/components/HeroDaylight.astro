@@ -68,16 +68,16 @@ const defaultRoom = LIMINAL_ROOMS[0];
 
   <div class="max-w-5xl mx-auto px-5 space-y-8 sm:space-y-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-7 space-y-4">
+      <div class="lg:col-span-7 space-y-5">
         <p class="threshold-marker">
-          <span>00 / Threshold · {PROFILE.role} · {PROFILE.institution}</span>
+          <span>00 / {PROFILE.role}</span>
         </p>
 
         <h1 class="display-name">
           {PROFILE.fullName}
         </h1>
 
-        <p class="text-base sm:text-lg font-bold text-[var(--ink-primary)] leading-snug">
+        <p class="text-base sm:text-[1.12rem] font-medium text-[var(--ink-primary)] leading-snug">
           {PROFILE.focus}
         </p>
 
@@ -85,9 +85,9 @@ const defaultRoom = LIMINAL_ROOMS[0];
           {PROFILE.bio}
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#karya" class="gel-btn gel-btn-eco">
-            <span>Lihat Karya AI</span>
+            <span>Lihat karya</span>
           </a>
           <a
             href={PROFILE.githubUrl}
@@ -95,7 +95,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
             rel="noopener noreferrer"
             class="gel-btn gel-btn-pearl"
           >
-            <span>GitHub @{PROFILE.handle}</span>
+            <span>GitHub</span>
           </a>
         </div>
       </div>
@@ -128,14 +128,14 @@ const defaultRoom = LIMINAL_ROOMS[0];
                     id="hero-avatar-fallback"
                     hidden
                     aria-hidden="true"
-                    class="w-[76px] h-[76px] rounded-xl flex items-center justify-center font-extrabold text-xl text-white bg-[var(--cobalt-deep)]"
+                    class="w-[76px] h-[76px] rounded-xl flex items-center justify-center font-bold text-xl text-white bg-[var(--cobalt-deep)]"
                   >
                     HV
                   </div>
                 </div>
 
                 <div class="min-w-0 space-y-0.5">
-                  <div class="font-extrabold text-base text-[var(--ink-primary)]">
+                  <div class="font-bold text-base text-[var(--ink-primary)]">
                     {PROFILE.fullName}
                   </div>
                   <div class="text-sm font-semibold text-[var(--accent-link)]">
@@ -158,23 +158,23 @@ const defaultRoom = LIMINAL_ROOMS[0];
                 class="pt-3 border-t border-[var(--divider-line)] flex items-center justify-between gap-3 text-xs"
                 aria-live="polite"
               >
-                <span id="github-sync-status" class="font-semibold text-[var(--ink-secondary)]">
-                  Memuat info GitHub...
+                <span id="github-sync-status" class="font-medium text-[var(--ink-secondary)]">
+                  Memuat...
                 </span>
                 <button
                   type="button"
                   id="retry-github-sync"
                   hidden
-                  class="font-bold text-[var(--accent-link)] underline underline-offset-2 min-h-[44px] px-2 cursor-pointer"
+                  class="font-semibold text-[var(--accent-link)] underline underline-offset-2 min-h-[44px] px-2 cursor-pointer"
                 >
-                  Muat Ulang
+                  Coba lagi
                 </button>
                 <span
                   id="github-repo-pill"
                   hidden
                   class="spec-chip"
                 >
-                  34 Public Repos
+                  34 repo
                 </span>
               </div>
             </div>
@@ -356,7 +356,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
 
   async function syncGitHub() {
     if (!statusEl || !retryBtn || !pillEl) return;
-    statusEl.textContent = 'Memuat info GitHub...';
+    statusEl.textContent = 'Memuat...';
     retryBtn.hidden = true;
     pillEl.hidden = true;
 
@@ -367,13 +367,13 @@ const defaultRoom = LIMINAL_ROOMS[0];
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const profile = await response.json();
 
-      statusEl.textContent = 'GitHub Aktif';
+      statusEl.textContent = 'GitHub aktif';
       if (typeof profile.public_repos === 'number') {
-        pillEl.textContent = `${profile.public_repos} Public Repos`;
+        pillEl.textContent = `${profile.public_repos} repo`;
       }
       pillEl.hidden = false;
     } catch {
-      statusEl.textContent = 'Mode luring · 34 repo publik';
+      statusEl.textContent = 'Luring · 34 repo';
       retryBtn.hidden = false;
     }
   }
