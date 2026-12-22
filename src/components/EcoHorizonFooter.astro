@@ -3,7 +3,7 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
 ---
 
 <footer
-  id="kontak"
+  id="contact"
   class="relative z-10 isolate pt-8 sm:pt-12 pb-14 overflow-hidden"
 >
   <div aria-hidden="true" class="pointer-events-none absolute -inset-x-[6%] bottom-0 -z-10">
@@ -11,7 +11,7 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
       viewBox="0 0 1440 360"
       fill="none"
       preserveAspectRatio="none"
-      class="w-full h-60 sm:h-72"
+      class="w-full h-56 sm:h-72"
     >
       <defs>
         <linearGradient id="ecoWaterBand" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -64,24 +64,24 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
 
   <div class="max-w-5xl mx-auto px-5 space-y-6">
     <!-- Spatial Aesthetic Reference Colophon -->
-    <section id="referensi" aria-labelledby="referensi-heading" class="space-y-4 pb-2">
+    <section id="notes" aria-labelledby="notes-heading" class="space-y-4 pb-2">
       <div class="space-y-2 max-w-2xl">
         <p class="threshold-marker">
-          <span>03 / Ruang</span>
+          <span>03 / Notes</span>
         </p>
-        <h2 id="referensi-heading" class="heading-section">Catatan Visual</h2>
+        <h2 id="notes-heading" class="heading-section">Visual Notes</h2>
         <p class="prose-aero">
-          Beberapa ruang dan teori desain yang membentuk halaman ini.
+          Spaces and interface studies behind this layout.
         </p>
       </div>
 
       <div class="acrylic-plate overflow-hidden">
         <div class="window-titlebar px-5 py-2.5 flex items-center justify-between gap-2">
-          <span class="font-mono-spec text-xs font-bold text-[var(--ink-primary)]">
-            ruang.refs
+          <span class="font-mono-spec text-xs font-semibold text-[var(--ink-primary)]">
+            notes.refs
           </span>
-          <span class="font-mono-spec text-xs font-semibold text-[var(--accent-link)]">
-            Cahaya Siang
+          <span class="font-mono-spec text-xs font-medium text-[var(--accent-link)]">
+            Daylight
           </span>
         </div>
 
@@ -111,13 +111,13 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="space-y-2 max-w-xl">
           <p class="font-mono-spec text-xs font-medium tracking-wider uppercase text-[var(--accent-link)]">
-            04 / Kontak
+            04 / Contact
           </p>
           <h2 class="heading-section">
-            Mari bicara.
+            Let's talk.
           </h2>
           <p class="prose-aero">
-            Terbuka untuk riset agen AI, MCP lokal, atau sekadar bertukar ide.
+            Open to work on multi-agent runtimes, local MCP tooling, and computer vision.
           </p>
         </div>
 
@@ -136,7 +136,7 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
             data-copy-url={PROFILE.githubUrl}
             class="gel-btn gel-btn-pearl"
           >
-            <span>Salin tautan</span>
+            <span>Copy link</span>
           </button>
         </div>
       </div>
@@ -156,10 +156,10 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
       </p>
       <div class="flex items-center gap-4">
         <a
-          href="#beranda"
+          href="#top"
           class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[var(--accent-link)]"
         >
-          Atas
+          Top
         </a>
         <a
           href={PROFILE.portfolioRepoUrl}
@@ -167,7 +167,7 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
           rel="noopener noreferrer"
           class="min-h-[44px] inline-flex items-center underline underline-offset-2 text-[var(--accent-link)]"
         >
-          Sumber
+          Source
         </a>
       </div>
     </div>
@@ -187,12 +187,12 @@ import { DESIGN_REFERENCES, PROFILE } from '../data/portfolio';
       statusEl.hidden = false;
       statusEl.className =
         'mt-4 text-sm font-semibold px-3.5 py-2 rounded-lg border bg-[#F0FDF4] border-[#15803D] text-[#0F5326]';
-      statusEl.textContent = `Tautan disalin: ${url}`;
+      statusEl.textContent = `Copied: ${url}`;
     } catch {
       statusEl.hidden = false;
       statusEl.className =
         'mt-4 text-sm font-semibold px-3.5 py-2 rounded-lg border bg-[#FEF2F2] border-[#B91C1C] text-[#7F1D1D]';
-      statusEl.textContent = `Tidak bisa menyalin otomatis. Tautan: ${url}`;
+      statusEl.textContent = `Copy blocked. URL: ${url}`;
     }
   });
 </script>

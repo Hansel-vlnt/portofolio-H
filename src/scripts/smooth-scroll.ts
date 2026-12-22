@@ -2,25 +2,37 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 let lenis: Lenis | null = null;
+let rafId: number | null = null;
 
-if (!prefersReducedMotion) {
+// Skip Lenis continuous RAF loop on touch/mobile devices so native momentum scrolling stays smooth.
+if (!prefersReducedMotion && hasFinePointer) {
   lenis = new Lenis({
-    duration: 1.05,
+    duration: 0.95,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
 
   const raf = (time: number) => {
     lenis?.raf(time);
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
   };
 
-  requestAnimationFrame(raf);
+  rafId = requestAnimationFrame(raf);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && rafId === null && lenis) {
+      rafId = requestAnimationFrame(raf);
+    }
+  });
 }
 
-// Route in-page anchor links through Lenis while preserving keyboard focus transfer.
+// Route in-page anchor links through Lenis on desktop while preserving keyboard focus transfer.
 document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (event) => {
     const targetId = anchor.getAttribute('href');

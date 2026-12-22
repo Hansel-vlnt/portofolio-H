@@ -218,7 +218,6 @@
       linear-gradient(180deg, var(--canvas-grad-1) 0%, var(--canvas-grad-2) 38%, var(--canvas-grad-3) 72%, var(--canvas-grad-4) 100%);
     scroll-padding-top: 4rem;
     overflow-x: clip;
-    transition: background-color 0.35s ease, color 0.3s ease;
   }
 
   body {

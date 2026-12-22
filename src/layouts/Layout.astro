@@ -9,19 +9,15 @@ interface Props {
 const { title, description } = Astro.props;
 
 const bubbles = [
-  { left: '6%', size: 54, dur: '16s', delay: '-3s' },
-  { left: '17%', size: 26, dur: '13s', delay: '-8s' },
-  { left: '31%', size: 38, dur: '19s', delay: '-12s' },
-  { left: '48%', size: 22, dur: '14s', delay: '-5s' },
-  { left: '64%', size: 60, dur: '21s', delay: '-10s' },
-  { left: '78%', size: 32, dur: '15s', delay: '-2s' },
-  { left: '89%', size: 46, dur: '18s', delay: '-14s' },
-  { left: '94%', size: 20, dur: '12s', delay: '-6s' },
+  { left: '8%', size: 48, dur: '17s', delay: '-3s' },
+  { left: '28%', size: 28, dur: '15s', delay: '-9s' },
+  { left: '62%', size: 52, dur: '20s', delay: '-11s' },
+  { left: '84%', size: 34, dur: '16s', delay: '-5s' },
 ];
 ---
 
 <!doctype html>
-<html lang="id" data-liminal-mode="atrium">
+<html lang="en" data-liminal-mode="atrium">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,7 +31,7 @@ const bubbles = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -51,30 +47,30 @@ const bubbles = [
   </head>
   <body class="antialiased">
     <a
-      href="#konten-utama"
+      href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 gel-btn gel-btn-cobalt"
     >
-      Loncat ke konten utama
+      Skip to main content
     </a>
 
     <div aria-hidden="true" class="aero-ambient-stage">
-      <div class="aero-parallax-wrap absolute -inset-x-[8%] -inset-y-[10%]">
+      <div class="aero-parallax-wrap absolute -inset-x-[6%] -inset-y-[6%]">
         <svg
           viewBox="0 0 1440 960"
           fill="none"
-          preserveAspectRatio="none"
+          preserveAspectRatio="xMidYMid slice"
           class="w-full h-full"
         >
           <defs>
             <linearGradient id="ambientRibbonCyan" x1="0%" y1="20%" x2="100%" y2="75%">
-              <stop offset="0%" style="stop-color: var(--ribbon-a-1)" stop-opacity="0.34" />
-              <stop offset="52%" style="stop-color: var(--ribbon-a-2)" stop-opacity="0.72" />
-              <stop offset="100%" style="stop-color: var(--ribbon-a-3)" stop-opacity="0.34" />
+              <stop offset="0%" style="stop-color: var(--ribbon-a-1)" stop-opacity="0.3" />
+              <stop offset="52%" style="stop-color: var(--ribbon-a-2)" stop-opacity="0.68" />
+              <stop offset="100%" style="stop-color: var(--ribbon-a-3)" stop-opacity="0.3" />
             </linearGradient>
             <linearGradient id="ambientRibbonEco" x1="100%" y1="10%" x2="0%" y2="85%">
-              <stop offset="0%" style="stop-color: var(--ribbon-b-1)" stop-opacity="0.24" />
-              <stop offset="50%" style="stop-color: var(--ribbon-b-2)" stop-opacity="0.52" />
-              <stop offset="100%" style="stop-color: var(--ribbon-b-3)" stop-opacity="0.32" />
+              <stop offset="0%" style="stop-color: var(--ribbon-b-1)" stop-opacity="0.22" />
+              <stop offset="50%" style="stop-color: var(--ribbon-b-2)" stop-opacity="0.48" />
+              <stop offset="100%" style="stop-color: var(--ribbon-b-3)" stop-opacity="0.28" />
             </linearGradient>
           </defs>
 
@@ -103,7 +99,7 @@ const bubbles = [
       {
         bubbles.map((b) => (
           <div
-            class="orb-dew aero-bubble"
+            class="orb-dew aero-bubble hidden md:block"
             style={`left: ${b.left}; width: ${b.size}px; height: ${b.size}px; --dur: ${b.dur}; --delay: ${b.delay};`}
           />
         ))

@@ -5,15 +5,15 @@ const featuredProjects = AI_PROJECTS.filter((project) => project.featured);
 const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
 ---
 
-<section id="karya" class="py-12 sm:py-16">
+<section id="work" class="py-12 sm:py-16">
   <div class="max-w-5xl mx-auto px-5 space-y-8 sm:space-y-10">
     <div class="space-y-2.5 max-w-2xl">
       <p class="threshold-marker">
-        <span>01 / Karya</span>
+        <span>01 / Work</span>
       </p>
-      <h2 class="heading-section">Karya</h2>
+      <h2 class="heading-section">Work</h2>
       <p class="prose-aero">
-        Empat proyek yang saya bangun dan buka kodenya.
+        Four open-source repositories across agent runtimes, local inference, and computer vision.
       </p>
     </div>
 
@@ -36,7 +36,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                         viewBox="0 0 480 280"
                         fill="none"
                         role="img"
-                        aria-label="Ilustrasi topologi multi-agen Bludai dengan Supervisor, 9Router, dan agen pekerja"
+                        aria-label="Multi-agent topology for Bludai showing Supervisor, 9Router, and worker agents"
                         class="w-full h-auto block"
                       >
                         <defs>
@@ -165,7 +165,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                         viewBox="0 0 480 280"
                         fill="none"
                         role="img"
-                        aria-label="Ilustrasi jembatan protokol MCP dari editor kode ke Ollama GPU lokal"
+                        aria-label="MCP bridge diagram connecting an IDE client to local Ollama GPU inference"
                         class="w-full h-auto block"
                       >
                         <defs>
@@ -315,7 +315,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                       rel="noopener noreferrer"
                       class="gel-btn gel-btn-cobalt"
                     >
-                      <span>Repositori</span>
+                      <span>Source</span>
                     </a>
                     <button
                       type="button"
@@ -324,7 +324,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                       aria-controls="blueprint-dialog"
                       class="gel-btn gel-btn-pearl"
                     >
-                      <span>Cara kerja</span>
+                      <span>Architecture</span>
                     </button>
                   </div>
                 </div>
@@ -344,7 +344,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                     viewBox="0 0 480 250"
                     fill="none"
                     role="img"
-                    aria-label="Ilustrasi biometrik iris mata ArcFace dan batas sudut Cosine Similarity"
+                    aria-label="Iris recognition diagram showing ArcFace angular margin and Cosine Similarity rejection threshold"
                     class="w-full h-auto block"
                   >
                     <defs>
@@ -404,7 +404,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                     viewBox="0 0 480 250"
                     fill="none"
                     role="img"
-                    aria-label="Ilustrasi lensa kamera WebRTC dan ekstraksi vektor embedding wajah"
+                    aria-label="WebRTC camera lens and face embedding extraction pipeline diagram"
                     class="w-full h-auto block"
                   >
                     <defs>
@@ -510,7 +510,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                   rel="noopener noreferrer"
                   class="gel-btn gel-btn-cobalt"
                 >
-                  <span>Repositori</span>
+                  <span>Source</span>
                 </a>
                 <button
                   type="button"
@@ -519,7 +519,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
                   aria-controls="blueprint-dialog"
                   class="gel-btn gel-btn-pearl"
                 >
-                  <span>Cara kerja</span>
+                  <span>Architecture</span>
                 </button>
               </div>
             </article>
@@ -539,10 +539,10 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
   <div class="window-titlebar px-5 py-3 flex items-center justify-between gap-3 rounded-t-[15px]">
     <div class="min-w-0">
       <p id="blueprint-dialog-category" class="font-mono-spec text-[0.72rem] font-medium text-[var(--accent-link)]">
-        Cara kerja
+        Architecture
       </p>
       <h3 id="blueprint-dialog-title" class="font-display font-medium text-[var(--ink-primary)] text-xl truncate">
-        Detail proyek
+        Project details
       </h3>
     </div>
     <form method="dialog">
@@ -550,7 +550,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
         type="submit"
         class="gel-btn gel-btn-pearl !min-h-[44px] !py-1.5 !px-3.5 !text-sm"
       >
-        Tutup
+        Close
       </button>
     </form>
   </div>
@@ -560,7 +560,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
 
     <div class="space-y-2">
       <h4 class="text-xs font-mono-spec font-medium uppercase tracking-wider text-[var(--accent-link)]">
-        Ringkasan alur
+        Execution flow
       </h4>
       <ul
         id="blueprint-dialog-notes"
@@ -578,7 +578,7 @@ const visionProjects = AI_PROJECTS.filter((project) => !project.featured);
         rel="noopener noreferrer"
         class="gel-btn gel-btn-cobalt"
       >
-        Buka di GitHub
+        Open on GitHub
       </a>
     </div>
   </div>

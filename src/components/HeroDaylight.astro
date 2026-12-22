@@ -4,7 +4,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
 ---
 
 <section
-  id="beranda"
+  id="top"
   class="relative isolate pt-24 sm:pt-28 pb-10 sm:pb-14 overflow-hidden"
 >
   <div
@@ -20,14 +20,14 @@ const defaultRoom = LIMINAL_ROOMS[0];
     >
       <defs>
         <linearGradient id="auroraSilkA" x1="0%" y1="15%" x2="100%" y2="65%">
-          <stop offset="0%" style="stop-color: var(--ribbon-a-1)" stop-opacity="0.5" />
-          <stop offset="50%" style="stop-color: var(--ribbon-a-2)" stop-opacity="0.92" />
-          <stop offset="100%" style="stop-color: var(--ribbon-a-3)" stop-opacity="0.52" />
+          <stop offset="0%" style="stop-color: var(--ribbon-a-1)" stop-opacity="0.48" />
+          <stop offset="50%" style="stop-color: var(--ribbon-a-2)" stop-opacity="0.9" />
+          <stop offset="100%" style="stop-color: var(--ribbon-a-3)" stop-opacity="0.5" />
         </linearGradient>
         <linearGradient id="auroraSilkB" x1="100%" y1="0%" x2="0%" y2="85%">
-          <stop offset="0%" style="stop-color: var(--ribbon-b-1)" stop-opacity="0.38" />
-          <stop offset="55%" style="stop-color: var(--ribbon-b-2)" stop-opacity="0.75" />
-          <stop offset="100%" style="stop-color: var(--ribbon-b-3)" stop-opacity="0.38" />
+          <stop offset="0%" style="stop-color: var(--ribbon-b-1)" stop-opacity="0.34" />
+          <stop offset="55%" style="stop-color: var(--ribbon-b-2)" stop-opacity="0.72" />
+          <stop offset="100%" style="stop-color: var(--ribbon-b-3)" stop-opacity="0.34" />
         </linearGradient>
         <radialGradient id="sunZenith" cx="78%" cy="16%" r="50%">
           <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
@@ -62,13 +62,13 @@ const defaultRoom = LIMINAL_ROOMS[0];
       </g>
     </svg>
 
-    <div class="orb-dew aero-orb-bob hidden sm:block absolute top-24 right-[6%] w-20 h-20 opacity-90"></div>
+    <div class="orb-dew aero-orb-bob hidden md:block absolute top-24 right-[6%] w-20 h-20 opacity-90"></div>
     <div class="orb-dew aero-orb-bob-slow hidden md:block absolute bottom-12 left-[4%] w-14 h-14 opacity-80"></div>
   </div>
 
-  <div class="max-w-5xl mx-auto px-5 space-y-8 sm:space-y-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-7 space-y-5">
+  <div class="max-w-5xl mx-auto px-5 space-y-7 sm:space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-5">
         <p class="threshold-marker">
           <span>00 / {PROFILE.role}</span>
         </p>
@@ -77,7 +77,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
           {PROFILE.fullName}
         </h1>
 
-        <p class="text-base sm:text-[1.12rem] font-medium text-[var(--ink-primary)] leading-snug">
+        <p class="text-base sm:text-[1.1rem] font-medium text-[var(--ink-primary)] leading-snug">
           {PROFILE.focus}
         </p>
 
@@ -86,8 +86,8 @@ const defaultRoom = LIMINAL_ROOMS[0];
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#karya" class="gel-btn gel-btn-eco">
-            <span>Lihat karya</span>
+          <a href="#work" class="gel-btn gel-btn-eco">
+            <span>View work</span>
           </a>
           <a
             href={PROFILE.githubUrl}
@@ -100,81 +100,62 @@ const defaultRoom = LIMINAL_ROOMS[0];
         </div>
       </div>
 
-      <aside class="lg:col-span-5" aria-label="Profil Singkat Hansel Valent Evanthe">
+      <aside class="lg:col-span-5" aria-label="Profile card for Hansel Valent Evanthe">
         <div class="aero-hero-bezel">
           <div class="aero-bezel-inner overflow-hidden">
             <div class="window-titlebar px-4 py-2 flex items-center justify-between gap-2">
-              <span class="font-mono-spec text-xs font-bold text-[var(--ink-primary)]">
+              <span class="font-mono-spec text-xs font-semibold text-[var(--ink-primary)]">
                 profile.aero
               </span>
-              <span class="font-mono-spec text-xs font-semibold text-[var(--accent-link)]">
+              <span class="font-mono-spec text-xs font-medium text-[var(--accent-link)]">
                 @{PROFILE.handle}
               </span>
             </div>
 
-            <div class="p-5 space-y-4">
+            <div class="p-4 sm:p-5 space-y-3.5 sm:space-y-4">
               <div class="flex items-center gap-4">
                 <div class="shrink-0 p-1 rounded-2xl border border-[var(--bezel-border)] bg-gradient-to-b from-white to-[var(--stage-b)]">
-                  <img
-                    id="hero-github-avatar"
-                    src={PROFILE.avatarUrl}
-                    alt={`Foto profil ${PROFILE.fullName}`}
-                    width="76"
-                    height="76"
-                    fetchpriority="high"
-                    class="w-[76px] h-[76px] rounded-xl object-cover bg-[var(--stage-a)]"
-                  />
-                  <div
-                    id="hero-avatar-fallback"
-                    hidden
-                    aria-hidden="true"
-                    class="w-[76px] h-[76px] rounded-xl flex items-center justify-center font-bold text-xl text-white bg-[var(--cobalt-deep)]"
-                  >
-                    HV
-                  </div>
+                  <picture>
+                    <source srcset={PROFILE.avatarWebp} type="image/webp" />
+                    <img
+                      id="hero-github-avatar"
+                      src={PROFILE.avatarFallback}
+                      alt={`Profile picture of ${PROFILE.fullName}`}
+                      width="72"
+                      height="72"
+                      fetchpriority="high"
+                      decoding="async"
+                      class="w-[72px] h-[72px] rounded-xl object-cover bg-[var(--stage-a)] block"
+                    />
+                  </picture>
                 </div>
 
                 <div class="min-w-0 space-y-0.5">
                   <div class="font-bold text-base text-[var(--ink-primary)]">
                     {PROFILE.fullName}
                   </div>
-                  <div class="text-sm font-semibold text-[var(--accent-link)]">
+                  <div class="text-sm font-medium text-[var(--accent-link)]">
                     {PROFILE.location}
                   </div>
-                  <div class="text-xs font-medium text-[var(--ink-secondary)]">
-                    Universitas Negeri Medan
+                  <div class="text-xs text-[var(--ink-secondary)]">
+                    {PROFILE.institution}
                   </div>
                 </div>
               </div>
 
               <div class="pt-3 border-t border-[var(--divider-line)] flex items-center justify-between gap-2 text-[0.74rem] font-mono-spec text-[var(--ink-secondary)]">
                 <span>{PROFILE.coordinates}</span>
-                <span id="medan-wib-clock" class="font-semibold text-[var(--accent-link)]">
+                <span id="medan-wib-clock" class="font-medium text-[var(--accent-link)]">
                   15:00 WIB
                 </span>
               </div>
 
-              <div
-                class="pt-3 border-t border-[var(--divider-line)] flex items-center justify-between gap-3 text-xs"
-                aria-live="polite"
-              >
-                <span id="github-sync-status" class="font-medium text-[var(--ink-secondary)]">
-                  Memuat...
+              <div class="pt-3 border-t border-[var(--divider-line)] flex items-center justify-between gap-3 text-xs">
+                <span class="font-medium text-[var(--ink-secondary)]">
+                  Public GitHub
                 </span>
-                <button
-                  type="button"
-                  id="retry-github-sync"
-                  hidden
-                  class="font-semibold text-[var(--accent-link)] underline underline-offset-2 min-h-[44px] px-2 cursor-pointer"
-                >
-                  Coba lagi
-                </button>
-                <span
-                  id="github-repo-pill"
-                  hidden
-                  class="spec-chip"
-                >
-                  34 repo
+                <span class="spec-chip">
+                  {PROFILE.publicRepos} repos
                 </span>
               </div>
             </div>
@@ -183,13 +164,13 @@ const defaultRoom = LIMINAL_ROOMS[0];
       </aside>
     </div>
 
-    <!-- Panoramic Liminal Aperture Vista with interactive atmospheric room switcher -->
-    <div class="threshold-aperture" role="region" aria-label="Jendela Suasana Ruang Liminal">
+    <!-- Single-image responsive WebP aperture window to minimize mobile bandwidth and RAM. -->
+    <div class="threshold-aperture" role="region" aria-label="Liminal space viewport switcher">
       <div class="threshold-aperture-inner">
         <div class="window-titlebar px-3.5 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2.5">
           <span
             id="aperture-window-title"
-            class="font-mono-spec text-xs font-bold text-[var(--ink-primary)]"
+            class="font-mono-spec text-xs font-semibold text-[var(--ink-primary)]"
           >
             {defaultRoom.windowTitle}
           </span>
@@ -197,7 +178,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
           <div
             class="room-switcher"
             role="group"
-            aria-label="Pilih suasana ruang"
+            aria-label="Choose room atmosphere"
           >
             {
               LIMINAL_ROOMS.map((room, idx) => (
@@ -215,20 +196,21 @@ const defaultRoom = LIMINAL_ROOMS[0];
         </div>
 
         <div class="aperture-viewport">
-          {
-            LIMINAL_ROOMS.map((room, idx) => (
-              <img
-                src={room.imageSrc}
-                alt={room.imageAlt}
-                data-aperture-img={room.id}
-                loading="eager"
-                decoding="async"
-                class:list={['aperture-image', idx === 0 && 'is-active']}
-              />
-            ))
-          }
+          <img
+            id="aperture-active-img"
+            src={defaultRoom.imageSrc}
+            srcset={`${defaultRoom.imageSrcSmall} 680w, ${defaultRoom.imageSrc} 1200w`}
+            sizes="(max-width: 640px) calc(100vw - 52px), 972px"
+            alt={defaultRoom.imageAlt}
+            width="1200"
+            height="675"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="aperture-image"
+          />
           <div aria-hidden="true" class="aperture-caustic"></div>
-          <div aria-hidden="true" class="aperture-caustic-wave"></div>
+          <div aria-hidden="true" class="aperture-caustic-wave hidden md:block"></div>
         </div>
 
         <div
@@ -238,13 +220,13 @@ const defaultRoom = LIMINAL_ROOMS[0];
           <div class="min-w-0">
             <p
               id="aperture-coordinate"
-              class="font-mono-spec text-[0.7rem] font-bold tracking-wider uppercase text-[var(--accent-link)]"
+              class="font-mono-spec text-[0.7rem] font-semibold tracking-wider uppercase text-[var(--accent-link)]"
             >
               {defaultRoom.coordinate}
             </p>
             <p
               id="aperture-caption"
-              class="text-xs sm:text-[0.84rem] font-medium text-[var(--ink-secondary)] leading-snug"
+              class="text-xs sm:text-[0.84rem] text-[var(--ink-secondary)] leading-snug"
             >
               {defaultRoom.caption}
             </p>
@@ -270,19 +252,9 @@ const defaultRoom = LIMINAL_ROOMS[0];
 <script>
   import type { LiminalMode, LiminalRoom } from '../data/portfolio';
 
-  const avatarImg = document.getElementById('hero-github-avatar') as HTMLImageElement | null;
-  const avatarFallback = document.getElementById('hero-avatar-fallback');
-
-  if (avatarImg && avatarFallback) {
-    avatarImg.addEventListener('error', () => {
-      avatarImg.hidden = true;
-      avatarFallback.hidden = false;
-    });
-  }
-
-  // Quiet Medan WIB threshold clock (Asia/Jakarta).
+  // Quiet Medan WIB clock (Asia/Jakarta).
   const clockEl = document.getElementById('medan-wib-clock');
-  const wibFormatter = new Intl.DateTimeFormat('id-ID', {
+  const wibFormatter = new Intl.DateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -291,13 +263,13 @@ const defaultRoom = LIMINAL_ROOMS[0];
 
   function updateClock() {
     if (!clockEl) return;
-    clockEl.textContent = `${wibFormatter.format(new Date()).replace('.', ':')} WIB`;
+    clockEl.textContent = `${wibFormatter.format(new Date())} WIB`;
   }
 
   updateClock();
-  window.setInterval(updateClock, 30000);
+  window.setInterval(updateClock, 60000);
 
-  // Interactive atmospheric room switcher (Atrium 15:00 / Poolrooms / Solarium).
+  // Interactive atmospheric room switcher using one responsive <img> to keep mobile RAM low.
   const roomsDataEl = document.getElementById('liminal-rooms-json');
   const rooms: LiminalRoom[] = roomsDataEl?.textContent ? JSON.parse(roomsDataEl.textContent) : [];
   const roomMap = new Map(rooms.map((room) => [room.id, room]));
@@ -306,8 +278,35 @@ const defaultRoom = LIMINAL_ROOMS[0];
   const coordEl = document.getElementById('aperture-coordinate');
   const captionEl = document.getElementById('aperture-caption');
   const refEl = document.getElementById('aperture-reference');
+  const imgEl = document.getElementById('aperture-active-img') as HTMLImageElement | null;
   const switchBtns = document.querySelectorAll<HTMLButtonElement>('[data-liminal-switch]');
-  const apertureImgs = document.querySelectorAll<HTMLImageElement>('[data-aperture-img]');
+
+  let swapSeq = 0;
+
+  function swapImage(room: LiminalRoom) {
+    if (!imgEl) return;
+    const nextSrcset = `${room.imageSrcSmall} 680w, ${room.imageSrc} 1200w`;
+    if (imgEl.getAttribute('src') === room.imageSrc) {
+      imgEl.classList.remove('is-swapping');
+      return;
+    }
+
+    const seq = ++swapSeq;
+    const finishSwap = () => {
+      if (seq === swapSeq) imgEl.classList.remove('is-swapping');
+    };
+
+    imgEl.classList.add('is-swapping');
+    imgEl.addEventListener('load', finishSwap, { once: true });
+    imgEl.addEventListener('error', finishSwap, { once: true });
+    imgEl.srcset = nextSrcset;
+    imgEl.src = room.imageSrc;
+    imgEl.alt = room.imageAlt;
+
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      finishSwap();
+    }
+  }
 
   function applyLiminalMode(mode: LiminalMode, persist = true) {
     const room = roomMap.get(mode);
@@ -319,9 +318,7 @@ const defaultRoom = LIMINAL_ROOMS[0];
       btn.setAttribute('aria-pressed', String(btn.dataset.liminalSwitch === mode));
     });
 
-    apertureImgs.forEach((img) => {
-      img.classList.toggle('is-active', img.dataset.apertureImg === mode);
-    });
+    swapImage(room);
 
     if (titleEl) titleEl.textContent = room.windowTitle;
     if (coordEl) coordEl.textContent = room.coordinate;
@@ -348,36 +345,4 @@ const defaultRoom = LIMINAL_ROOMS[0];
       if (targetMode) applyLiminalMode(targetMode, true);
     });
   });
-
-  // Live GitHub profile status.
-  const statusEl = document.getElementById('github-sync-status');
-  const retryBtn = document.getElementById('retry-github-sync');
-  const pillEl = document.getElementById('github-repo-pill');
-
-  async function syncGitHub() {
-    if (!statusEl || !retryBtn || !pillEl) return;
-    statusEl.textContent = 'Memuat...';
-    retryBtn.hidden = true;
-    pillEl.hidden = true;
-
-    try {
-      const response = await fetch('https://api.github.com/users/Hansel-vlnt', {
-        headers: { Accept: 'application/vnd.github+json' },
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const profile = await response.json();
-
-      statusEl.textContent = 'GitHub aktif';
-      if (typeof profile.public_repos === 'number') {
-        pillEl.textContent = `${profile.public_repos} repo`;
-      }
-      pillEl.hidden = false;
-    } catch {
-      statusEl.textContent = 'Luring · 34 repo';
-      retryBtn.hidden = false;
-    }
-  }
-
-  retryBtn?.addEventListener('click', syncGitHub);
-  syncGitHub();
 </script>
