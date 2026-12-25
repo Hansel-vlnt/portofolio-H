@@ -23,8 +23,7 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
     aria-pressed="false"
     aria-label="Toggle pool ambient sound"
     class="hud-pill"
-    data-sound-ready="false"
-    hidden
+    data-sound-ready="true"
   >
     <span id="sound-toggle-label">Sound: Off</span>
   </button>
@@ -42,7 +41,7 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
     id="open-index-btn"
     aria-haspopup="dialog"
     aria-controls="index-dialog"
-    class="hud-pill ml-auto"
+    class="hud-pill"
   >
     <span>Index</span>
   </button>
@@ -217,6 +216,7 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
 
 <script>
   import type { AiProject, ProjectId } from '../data/portfolio';
+  import { PoolAmbientAudio } from '../scene/audio';
   import { PoolroomScene, hasWebGLSupport } from '../scene/poolroom';
 
   const dataEl = document.getElementById('basin-projects-json');
@@ -224,12 +224,31 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
   const projectMap = new Map<ProjectId, AiProject>(projects.map((p) => [p.id, p]));
 
   const canvas = document.getElementById('pool-canvas') as HTMLCanvasElement | null;
+  const soundToggleBtn = document.getElementById('sound-toggle-btn') as HTMLButtonElement | null;
+  const soundToggleLabel = document.getElementById('sound-toggle-label');
   const depthGauge = document.getElementById('depth-gauge');
   const depthReadout = document.getElementById('depth-readout');
   const depthFill = document.getElementById('depth-fill');
   const entryCue = document.getElementById('entry-cue');
   const deepEndEl = document.getElementById('deep-end');
   const clockEl = document.getElementById('deep-end-clock');
+
+  const poolAudio = new PoolAmbientAudio();
+
+  soundToggleBtn?.addEventListener('click', async () => {
+    const active = await poolAudio.toggle();
+    soundToggleBtn.setAttribute('aria-pressed', String(active));
+    if (soundToggleLabel) {
+      soundToggleLabel.textContent = active ? 'Sound: On' : 'Sound: Off';
+    }
+  });
+
+  window.addEventListener('basin:ripple', (event) => {
+    const custom = event as CustomEvent<{ worldX?: number }>;
+    poolAudio.playRipple(custom.detail?.worldX ?? 0);
+  });
+
+  window.addEventListener('beforeunload', () => poolAudio.dispose());
 
   const indexDialog = document.getElementById('index-dialog') as HTMLDialogElement | null;
   const alcoveDialog = document.getElementById('alcove-drawer') as HTMLDialogElement | null;
