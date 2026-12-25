@@ -98,7 +98,8 @@ html[data-webgl="fallback"] #pool-canvas {
 .pool-hud {
   position: fixed;
   top: 0;
-  inset-x: 0;
+  left: 0;
+  right: 0;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -255,7 +256,7 @@ html[data-webgl="fallback"] #pool-canvas {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(256px, calc(100vw - 2.5rem));
+  width: min(256px, calc(100vw - 2.25rem));
   padding: 0.9rem 1rem;
   border-radius: 10px;
   text-align: left;
@@ -270,13 +271,22 @@ html[data-webgl="fallback"] #pool-canvas {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+@media (max-width: 640px) {
+  .portal-plaque {
+    width: min(232px, calc(100vw - 2rem));
+    padding: 0.78rem 0.9rem;
+  }
+}
+
 .portal-plaque.is-active {
   pointer-events: auto;
 }
 
-.portal-plaque:hover {
+.portal-plaque.is-active:hover,
+.portal-plaque.is-active:focus-visible {
   border-color: var(--accent-aqua);
   background: var(--surface-elevated);
+  opacity: 1 !important;
 }
 
 .portal-plaque-code {
@@ -475,7 +485,7 @@ dialog.index-dialog {
 }
 
 dialog.index-dialog::backdrop {
-  background: rgba(2, 7, 10, 0.76);
+  background: rgba(2, 7, 10, 0.88);
 }
 
 .index-sheet {

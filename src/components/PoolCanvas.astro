@@ -439,7 +439,9 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
     document.documentElement.dataset.webgl = 'fallback';
   } else {
     let scene: PoolroomScene | null = null;
+    const plaqueLastPos = new Map<string, { x: number; y: number }>();
     try {
+      document.documentElement.dataset.webgl = 'active';
       scene = new PoolroomScene(
         canvas,
         projects.map((p) => ({ id: p.id, depthMeters: p.depthMeters, side: p.side })),
@@ -461,7 +463,7 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
             const deepVisible = progress >= 0.88;
             if (deepEndEl) {
               deepEndEl.classList.toggle('is-visible', deepVisible);
-              deepEndEl.setAttribute('aria-hidden', String(!deepVisible));
+              deepEndEl.setAttribute('aria-hidden', deepVisible ? 'false' : 'true');
             }
 
             for (const p of portals) {
@@ -471,10 +473,17 @@ const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
                 btn.classList.remove('is-active');
                 btn.style.opacity = '0';
                 btn.style.transform = 'translate3d(-9999px, -9999px, 0)';
+                plaqueLastPos.delete(p.id);
               } else {
                 btn.classList.add('is-active');
-                btn.style.opacity = p.opacity.toFixed(3);
-                btn.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0) translate(-50%, -50%)`;
+                btn.style.opacity = p.opacity.toFixed(2);
+                const nx = Math.round(p.x);
+                const ny = Math.round(p.y);
+                const prev = plaqueLastPos.get(p.id);
+                if (!prev || Math.abs(nx - prev.x) >= 2 || Math.abs(ny - prev.y) >= 2) {
+                  plaqueLastPos.set(p.id, { x: nx, y: ny });
+                  btn.style.transform = `translate3d(${nx}px, ${ny}px, 0) translate(-50%, -50%)`;
+                }
               }
             }
           },

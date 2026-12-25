@@ -1,25 +1,35 @@
-# DESIGN.md: Daylight Threshold (Frutiger Aero × Liminal Architecture × AI Engineering)
+# DESIGN.md: The Endless Basin (3D Liminal Poolroom × AI Engineering)
 
 ## Identity & Character
 - **Owner:** Hansel Valent Evanthe (`@Hansel-vlnt`), AI Engineer, Universitas Negeri Medan (UNIMED).
-- **Visual Language:** Web 2.0 Optical Gloss & Frutiger Aero paired with quiet, sunlit **Liminal Space Architecture**: *Poolcore / Dream Pools*, *Helvetica Aqua Aero*, *Kenopsia*, and *CDG Terminal 1* wayfinding signage.
-- **Voice & Copy Philosophy:** *Less, but better*. Concise English with grounded CS / AI engineering terms, free of corporate filler.
+- **Spatial Concept:** *The Endless Basin*: an interactive infinite 3D white-tiled liminal poolroom receding into deep teal-black darkness (`#02070A`).
+- **Withhold & Reveal:** Personal info is withheld at `00.0 m`. Visitors first experience the quiet vaulted ceramic corridor, calm rippling water, and three interactive repository alcoves before arriving at the Deep End identity reveal (`42.0 m`).
+- **Voice & Copy Philosophy:** *Less, but better*. Concise English with grounded CS / AI systems terminology and zero filler.
 
 ## Typography Trio
-- **Display Serif (`--font-display`):** `Newsreader` (optical size `6..72`, weight `500`) for `<h1>`, section headings, and dialog titles.
-- **Interface & Body Sans (`--font-sans`):** `Fira Sans` (weights `400` to `700`), humanist lineage echoing Adrian Frutiger's open-aperture legibility.
-- **Metadata & Signage Mono (`--font-mono`):** `IBM Plex Mono` (weights `400` to `600`) for coordinates, live WIB time, archive codes (`EXP-01` to `EXP-04`), chips, and SVG labels.
+- **Display Serif (`--font-display`):** `Newsreader` (optical size `6..72`, weight `500`) for alcove titles, Deep End heading, and dialog headers.
+- **Interface & Body Sans (`--font-sans`):** `Fira Sans` (weights `400` to `600`) for clear reading at small dark-mode sizes.
+- **Metadata & Telemetry Mono (`--font-mono`):** `IBM Plex Mono` (weights `400` to `600`) for depth telemetry (`00.0 m` to `42.0 m`), coordinates, live WIB clock, archive codes (`EXP-01` to `EXP-03`), and simulator traces.
 
-## Mobile Performance Discipline
-- **Self-hosted avatar & responsive WebP vistas:** `public/images/avatar.webp` (9.1 KB) with `avatar.jpg` fallback, avoiding external MIME-mismatch or hotlink failures; single active `<img srcset>` for room vistas (`-sm.webp` 680w / `.webp` 1200w) so mobile fetches ~35 KB on initial paint.
-- **Static ambient chrome on touch devices:** `Lenis`, `backdrop-filter`, `mix-blend-mode`, rising bubbles, and continuous background keyframes are enabled only on desktop fine-pointer devices (`(min-width: 769px) and (hover: hover) and (pointer: fine)`).
-- **Zero live API flakiness:** Static public repository count (`34 repos`) avoids rate-limit console errors on page load.
+## Dark-to-Aqua Contrast System (WCAG AAA Verified)
+- **Void Abyss (`--abyss`):** `#02070A`
+- **Dark Ceramic Glass (`--surface-glass`):** `rgba(6, 20, 26, 0.90)`
+- **Elevated Surface (`--surface-elevated`):** `#0B232C`
+- **Primary Ink (`--ink-primary`):** `#EAF6F8` (`18.35:1` on `#02070A`)
+- **Secondary Ink (`--ink-secondary`):** `#A8CBD4` (`10.83:1`)
+- **Aqua Accent (`--accent-aqua`):** `#7CE0EC` (`13.24:1`)
+- **CTA Button Ink (`--accent-ink`):** `#05141B` (`12.23:1` on `#7CE0EC`)
 
-## Three Atmospheric Color Systems (WCAG AA Verified)
-1. **Atrium (Default):** Cobalt `#035388`, Emerald `#157A3C`, sky canvas `#D8EFFE` → `#E2F5EA`.
-2. **Poolrooms:** Aqua-slate `#0B5A6F`, Ceramic Teal `#0D6861`, cyan canvas `#D4EFF3` → `#D8F0F2`.
-3. **Solarium:** Slate-teal `#245263`, Conservatory Green `#175C39`, travertine canvas `#EFE7D4` → `#DFEADD`.
+## Real-Time 3D & Performance Discipline
+- **Procedural Geometry + GLSL (`src/scene/`):** Built directly on `OGL` (`~24 KB` gzipped client engine) with zero heavy 3D framework overhead and zero runtime texture downloads. Eleven modular vaulted bays recycle seamlessly ahead of the camera while exponential fog (`FogExp2`) absorbs the horizon into `#02070A`.
+- **Mobile GPU & Fallback Safety:** Adaptive DPR governor (`1.25` -> `0.85` on touch devices), `visibilitychange` loop pause, `prefers-reduced-motion` and no-WebGL static fallback (`public/images/poolroom-stage.webp`), and self-hosted avatar (`public/images/avatar.webp` + `avatar.jpg`).
+- **Opt-In Spatial Audio (`src/scene/audio.ts`):** Pure Web Audio API filtered pink-noise pool bed, procedural tiled-hall reverb impulse, and tap-to-ripple water droplet synthesis; starts strictly muted until user click.
+
+## Strict Repository Scope (Non-CV Interactive Systems)
+1. **EXP-01 `Bludai`** (`9.3 m`): Hierarchical LangGraph multi-agent runtime with live DAG `Send()` fan-out and 3-color DFS cycle validation simulator.
+2. **EXP-02 `ag-mcp-local-llm`** (`21.3 m`): MCP stdio -> async `httpx` -> local Ollama (`:11434`) offload path simulator comparing `0` cloud tokens against direct cloud baseline.
+3. **EXP-03 `gemini-app-mcp`** (`33.3 m`): Bidirectional Windows UIA (`Gemini.exe`) + `handoff/ledger.json` protocol stepper.
 
 ## Accessibility & Verification
-- **Native Dialogs:** Exactly 2 `<dialog closedby="any">` modals (`#mobile-nav-dialog` and `#blueprint-dialog`).
-- **Typographic Hygiene:** Zero em-dash (`\u2014`) characters in rendered HTML.
+- **Native Dialogs:** Exactly 2 `<dialog closedby="any">` modals (`#alcove-drawer` and `#index-dialog`), with top-right `Index` accessible on frame 0.
+- **Automated Gate:** `scripts/verify-portfolio.mjs` verifies zero em-dashes (`\u2014`), valid anchors, exact 2 modals, strict inclusion of the 3 non-CV repositories, and exclusion of CV/archived repositories.

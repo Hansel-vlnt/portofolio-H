@@ -410,8 +410,8 @@ export class PoolroomScene {
     this.waterMesh.position.z = camZ;
 
     // Progressive darkening: bright daylight near entry, deeper abyssal mood toward Deep End
-    const depthDarken = 1.0 - this.currentProgress * 0.72;
-    const fogDensity = 0.048 + this.currentProgress * 0.016;
+    const depthDarken = 1.0 - this.currentProgress * 0.56;
+    const fogDensity = 0.047 + this.currentProgress * 0.014;
 
     this.tileProgram.uniforms.uTime.value = this.elapsed;
     this.tileProgram.uniforms.uFogDensity.value = fogDensity;
@@ -434,13 +434,13 @@ export class PoolroomScene {
     for (let i = 0; i < this.portalAnchors.length; i++) {
       const anchor = this.portalAnchors[i];
       const dz = anchor.depthMeters - depthMeters; // positive when ahead of camera
-      const inRange = dz > 1.6 && dz < 11.2;
+      const inRange = this.currentProgress > 0.04 && dz > 1.8 && dz < 7.6;
 
       const prog = this.portalPrograms[i];
       if (prog) {
         prog.uniforms.uTime.value = this.elapsed;
         prog.uniforms.uFogDensity.value = fogDensity;
-        prog.uniforms.uHighlight.value = inRange ? Math.max(0, 1 - Math.abs(dz - 5.2) / 5.5) : 0;
+        prog.uniforms.uHighlight.value = inRange ? Math.max(0, 1 - Math.abs(dz - 4.6) / 3.4) : 0;
       }
 
       if (!inRange) {
@@ -453,14 +453,16 @@ export class PoolroomScene {
 
       const sx = (this.tmpVec.x * 0.5 + 0.5) * this.width;
       const sy = (-this.tmpVec.y * 0.5 + 0.5) * this.height;
-      const fadeIn = Math.min(1, (11.2 - dz) / 3.0);
-      const fadeOut = Math.min(1, (dz - 1.6) / 1.8);
-      const opacity = Math.max(0, Math.min(1, fadeIn * fadeOut));
+      const fadeIn = Math.min(1, (7.6 - dz) / 1.4);
+      const fadeOut = Math.min(1, (dz - 1.8) / 1.1);
+      const entryReveal = Math.min(1, (this.currentProgress - 0.04) / 0.03);
+      const opacity = Math.max(0, Math.min(1, fadeIn * fadeOut * entryReveal));
 
-      // Clamp comfortably inside viewport safe margins
-      const padX = this.isMobile ? 116 : 148;
+      // Keep full plaque safely inside viewport margins on both 390px mobile and desktop
+      const plaqueWidth = this.isMobile ? Math.min(232, this.width - 32) : 256;
+      const padX = plaqueWidth * 0.5 + 18;
       const clampedX = Math.max(padX, Math.min(this.width - padX, sx));
-      const clampedY = Math.max(96, Math.min(this.height - 130, sy));
+      const clampedY = Math.max(108, Math.min(this.height - 134, sy));
 
       portalStates.push({
         id: anchor.id,

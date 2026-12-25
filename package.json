@@ -2,7 +2,7 @@
   "name": "portofolio-h",
   "type": "module",
   "version": "1.0.0",
-  "description": "Portofolio AI Engineer Hansel Valent Evanthe dalam estetika Web 2.0 Glossy & Frutiger Aero",
+  "description": "The Endless Basin: interactive 3D liminal poolroom AI engineering portfolio for Hansel Valent Evanthe",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

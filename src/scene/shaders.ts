@@ -62,23 +62,25 @@ float caustics(vec2 p, float t) {
 }
 
 void main() {
-  // Distance-filtered ceramic square tile grid (anti-aliased without WebGL extensions)
+  // Distance-filtered ceramic square tile grid (eliminates far-corridor moire)
   vec2 tileId = floor(vUv);
   vec2 cell = fract(vUv);
   float distEdge = min(min(cell.x, 1.0 - cell.x), min(cell.y, 1.0 - cell.y));
-  float aa = clamp(0.012 + vViewDist * 0.0042, 0.012, 0.22);
-  float grout = smoothstep(0.036, 0.036 + aa, distEdge);
+  float aa = clamp(0.015 + vViewDist * 0.0085, 0.015, 0.34);
+  float grout = smoothstep(0.032, 0.032 + aa, distEdge);
+  float farGroutFade = smoothstep(22.0, 6.5, vViewDist);
+  grout = mix(1.0, grout, farGroutFade);
 
-  // Subtle ceramic bevel + per-tile tone variance
+  // Crisp white porcelain tile tone + subtle per-tile variance
   float rnd = hash21(tileId);
   float bevel = smoothstep(0.03, 0.16, distEdge);
-  vec3 ceramicBase = mix(vec3(0.84, 0.92, 0.94), vec3(0.92, 0.97, 0.98), rnd);
-  vec3 groutColor = vec3(0.56, 0.69, 0.73);
+  vec3 ceramicBase = mix(vec3(0.88, 0.95, 0.96), vec3(0.96, 0.99, 1.0), rnd);
+  vec3 groutColor = vec3(0.58, 0.72, 0.76);
   vec3 albedo = mix(groutColor, ceramicBase * (0.94 + 0.06 * bevel), grout);
 
   // Wet-line darkening right above water level (y in [0.0, 0.34])
   float wetMask = 1.0 - smoothstep(0.0, 0.34, max(vWorldPos.y, 0.0));
-  albedo *= mix(1.0, 0.80, wetMask);
+  albedo *= mix(1.0, 0.82, wetMask);
 
   vec3 N = normalize(vNormal);
   vec3 V = normalize(uCameraPos - vWorldPos);
@@ -87,36 +89,36 @@ void main() {
   float bayPhase = mod(-vWorldPos.z, 6.0);
   float skySlot = exp(-pow((bayPhase - 3.3) * 0.62, 2.0));
 
-  // Progressive daylight decay forward AND as visitor walks deeper
-  float forwardDecay = exp(-max(0.0, vViewDist - 1.5) * 0.068);
-  float worldSkylight = clamp(uDepthDarken * (0.55 + 0.45 * exp(-max(0.0, -vWorldPos.z) * 0.022)), 0.14, 1.0);
-  float lightBudget = worldSkylight * (0.35 + 0.65 * forwardDecay);
+  // Crisp bright porcelain foreground fading progressively into deep darkness ahead
+  float forwardDecay = exp(-max(0.0, vViewDist - 1.2) * 0.062);
+  float worldSkylight = clamp(uDepthDarken * (0.62 + 0.38 * exp(-max(0.0, -vWorldPos.z) * 0.018)), 0.26, 1.0);
+  float lightBudget = worldSkylight * (0.38 + 0.78 * forwardDecay);
 
-  // Overhead diffused skylight + subtle cool water bounce from below
+  // Overhead diffused skylight + cool aqua water bounce from below
   float topDiff = clamp(dot(N, normalize(vec3(0.0, 1.0, 0.18))) * 0.5 + 0.5, 0.0, 1.0);
   float wallCatch = clamp(1.0 - abs(N.y), 0.0, 1.0);
-  float waterBounce = clamp(-N.y * 0.5 + 0.5, 0.0, 1.0) * 0.28;
+  float waterBounce = clamp(-N.y * 0.5 + 0.5, 0.0, 1.0) * 0.32;
 
-  vec3 skyTint = mix(vec3(0.28, 0.55, 0.62), vec3(0.88, 0.97, 0.99), lightBudget);
-  vec3 bounceTint = vec3(0.24, 0.66, 0.74);
+  vec3 skyTint = mix(vec3(0.32, 0.60, 0.68), vec3(0.94, 0.99, 1.0), clamp(lightBudget, 0.0, 1.0));
+  vec3 bounceTint = vec3(0.28, 0.72, 0.80);
 
-  vec3 lighting = skyTint * (0.28 + 0.72 * topDiff * (0.52 + 0.58 * skySlot)) * lightBudget;
-  lighting += bounceTint * (waterBounce + wallCatch * 0.16 * skySlot) * lightBudget;
+  vec3 lighting = skyTint * (0.34 + 0.76 * topDiff * (0.56 + 0.58 * skySlot)) * lightBudget;
+  lighting += bounceTint * (waterBounce + wallCatch * 0.22 * skySlot) * lightBudget;
 
   // Glossy ceramic specular highlight from overhead skylight
   vec3 H = normalize(normalize(vec3(0.0, 1.0, 0.2)) + V);
-  float spec = pow(max(dot(N, H), 0.0), mix(24.0, 56.0, wetMask)) * (0.14 + 0.22 * wetMask) * skySlot * lightBudget;
+  float spec = pow(max(dot(N, H), 0.0), mix(24.0, 56.0, wetMask)) * (0.16 + 0.24 * wetMask) * skySlot * lightBudget;
 
   // Localized glowing aqua portal light bleeding onto alcove tiles
   vec3 portalLight = vec3(0.0);
-  vec3 portalColor = vec3(0.42, 0.88, 0.94);
+  vec3 portalColor = vec3(0.45, 0.90, 0.96);
   for (int i = 0; i < 3; i++) {
     vec3 pPos = (i == 0) ? uPortal0 : ((i == 1) ? uPortal1 : uPortal2);
     vec3 toP = pPos - vWorldPos;
     float d = length(toP);
-    float atten = 1.0 / (1.0 + 0.26 * d * d);
+    float atten = 1.0 / (1.0 + 0.24 * d * d);
     float ndl = max(dot(N, normalize(toP)), 0.0);
-    portalLight += portalColor * (0.18 + 0.82 * ndl) * atten * 0.95;
+    portalLight += portalColor * (0.20 + 0.80 * ndl) * atten * 1.05;
   }
 
   vec3 color = albedo * (lighting * vAo + portalLight) + vec3(spec);
@@ -125,8 +127,8 @@ void main() {
   if (vWorldPos.y < 0.01) {
     float subDepth = clamp(-vWorldPos.y, 0.0, 1.0);
     float c = caustics(vWorldPos.xz * 0.95, uTime);
-    vec3 shallowTint = mix(vec3(0.62, 0.92, 0.95), vec3(0.14, 0.50, 0.58), subDepth);
-    color = color * shallowTint + vec3(0.28, 0.74, 0.82) * c * (0.36 * lightBudget + 0.12) * (1.0 - subDepth * 0.45);
+    vec3 shallowTint = mix(vec3(0.66, 0.94, 0.96), vec3(0.16, 0.54, 0.62), subDepth);
+    color = color * shallowTint + vec3(0.32, 0.78, 0.86) * c * (0.40 * lightBudget + 0.14) * (1.0 - subDepth * 0.45);
   }
 
   // Exponential-squared abyssal fog fading seamlessly into darkness ahead
