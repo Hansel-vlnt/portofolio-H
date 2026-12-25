@@ -1,5 +1,3 @@
-export type LiminalMode = 'atrium' | 'poolrooms' | 'solarium';
-
 export type ProjectId = 'bludai' | 'ag-mcp-local-llm' | 'gemini-app-mcp';
 
 export interface AiProject {
@@ -25,19 +23,6 @@ export interface StackRow {
   items: string[];
 }
 
-export interface LiminalRoom {
-  id: LiminalMode;
-  label: string;
-  shortLabel: string;
-  windowTitle: string;
-  coordinate: string;
-  caption: string;
-  reference: string;
-  imageSrc: string;
-  imageSrcSmall: string;
-  imageAlt: string;
-}
-
 export interface DesignReference {
   niche: string;
   source: string;
@@ -61,52 +46,13 @@ export const PROFILE = {
   avatarFallback: '/images/avatar.jpg',
 };
 
-export const LIMINAL_ROOMS: LiminalRoom[] = [
-  {
-    id: 'atrium',
-    label: 'Atrium',
-    shortLabel: 'Atrium',
-    windowTitle: 'atrium.vista',
-    coordinate: '00 / Atrium',
-    caption: 'Three p.m., cached in memory. Glass, grass, still water.',
-    reference: 'Salk Institute',
-    imageSrc: '/images/atrium-hero.webp',
-    imageSrcSmall: '/images/atrium-hero-sm.webp',
-    imageAlt: 'Empty curved glass skybridge overlooking green hills with a narrow water channel along a white travertine floor',
-  },
-  {
-    id: 'poolrooms',
-    label: 'Poolrooms',
-    shortLabel: 'Poolrooms',
-    windowTitle: 'poolrooms.vista',
-    coordinate: '01 / Poolrooms',
-    caption: 'Cool tile under diffused sky. Zero latency, no footsteps.',
-    reference: 'Dream Pools',
-    imageSrc: '/images/poolroom-stage.webp',
-    imageSrcSmall: '/images/poolroom-stage-sm.webp',
-    imageAlt: 'Minimalist white-tiled indoor pool chamber with vaulted arches and pale daylight reflecting over calm cyan water',
-  },
-  {
-    id: 'solarium',
-    label: 'Solarium',
-    shortLabel: 'Solarium',
-    windowTitle: 'solarium.vista',
-    coordinate: '02 / Solarium',
-    caption: 'A buffer state before dusk commits.',
-    reference: 'Kenopsia',
-    imageSrc: '/images/solarium-horizon.webp',
-    imageSrcSmall: '/images/solarium-horizon-sm.webp',
-    imageAlt: 'Empty white glass conservatory pavilion opening onto a quiet infinity pool and sunlit green hills',
-  },
-];
-
 export const AI_PROJECTS: AiProject[] = [
   {
     id: 'bludai',
     code: 'EXP-01',
     portalLabel: 'Portal 01',
-    depthMeters: 10.5,
-    depthProgress: 0.24,
+    depthMeters: 9.3,
+    depthProgress: 0.17,
     side: 'left',
     name: 'Bludai',
     category: 'Multi-Agent Orchestration',
@@ -130,8 +76,8 @@ export const AI_PROJECTS: AiProject[] = [
     id: 'ag-mcp-local-llm',
     code: 'EXP-02',
     portalLabel: 'Portal 02',
-    depthMeters: 20.5,
-    depthProgress: 0.48,
+    depthMeters: 21.3,
+    depthProgress: 0.45,
     side: 'right',
     name: 'ag-mcp-local-llm',
     category: 'MCP · Local Inference',
@@ -155,8 +101,8 @@ export const AI_PROJECTS: AiProject[] = [
     id: 'gemini-app-mcp',
     code: 'EXP-03',
     portalLabel: 'Portal 03',
-    depthMeters: 30.5,
-    depthProgress: 0.72,
+    depthMeters: 33.3,
+    depthProgress: 0.73,
     side: 'left',
     name: 'gemini-app-mcp',
     category: 'MCP · Bidirectional Agent Bridge',

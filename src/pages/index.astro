@@ -1,24 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import AeroNavbar from '../components/AeroNavbar.astro';
-import HeroDaylight from '../components/HeroDaylight.astro';
-import SelectedWorks from '../components/SelectedWorks.astro';
-import TechStack from '../components/TechStack.astro';
-import EcoHorizonFooter from '../components/EcoHorizonFooter.astro';
+import PoolCanvas from '../components/PoolCanvas.astro';
+import AlcoveDrawer from '../components/AlcoveDrawer.astro';
+import IndexOverlay from '../components/IndexOverlay.astro';
 import { PROFILE } from '../data/portfolio';
 ---
 
 <Layout
   title={`${PROFILE.fullName} · ${PROFILE.role}`}
-  description="Hansel Valent Evanthe. AI Engineer in Medan building multi-agent orchestration, MCP runtimes, and local LLM tooling."
+  description="Interactive 3D liminal pool portfolio of Hansel Valent Evanthe: multi-agent orchestration, MCP runtimes, and local LLM tooling."
 >
-  <AeroNavbar />
-
-  <main id="main-content" class="relative z-10">
-    <HeroDaylight />
-    <SelectedWorks />
-    <TechStack />
-  </main>
-
-  <EcoHorizonFooter />
+  <PoolCanvas />
+  <AlcoveDrawer />
+  <IndexOverlay />
 </Layout>

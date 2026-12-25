@@ -1,0 +1,74 @@
+---
+import { AI_PROJECTS } from '../data/portfolio';
+---
+
+<dialog
+  id="alcove-drawer"
+  closedby="any"
+  aria-labelledby="alcove-title"
+  class="alcove-dialog"
+>
+  <div class="alcove-sheet">
+    <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-3 border-b border-[var(--rule-hairline)]">
+      <div class="min-w-0">
+        <p id="alcove-meta" class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)] truncate">
+          EXP-01 · Multi-Agent Orchestration
+        </p>
+        <h2 id="alcove-title" class="font-display text-2xl sm:text-3xl font-medium text-[var(--ink-primary)] truncate mt-0.5">
+          Bludai
+        </h2>
+      </div>
+      <form method="dialog">
+        <button
+          type="submit"
+          class="basin-btn basin-btn-ghost !px-3.5 !text-xs font-mono-spec uppercase"
+        >
+          Close
+        </button>
+      </form>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-5">
+      <p id="alcove-summary" class="text-[0.95rem] leading-relaxed text-[var(--ink-secondary)]"></p>
+
+      <!-- Interactive architecture simulator stage (enhanced with live widgets in Step 3) -->
+      <div
+        id="alcove-simulator"
+        class="rounded-[10px] border border-[var(--rule-hairline)] bg-[rgba(2,7,10,0.68)] p-4 space-y-3"
+      >
+        <p class="font-mono-spec text-[0.68rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+          Architecture Trace
+        </p>
+        <ul id="alcove-notes" class="space-y-2 text-sm text-[var(--ink-primary)]"></ul>
+      </div>
+
+      <div class="space-y-2">
+        <p class="font-mono-spec text-[0.68rem] tracking-widest uppercase text-[var(--ink-muted)]">
+          Highlights
+        </p>
+        <ul id="alcove-highlights" class="space-y-2 text-sm text-[var(--ink-secondary)]"></ul>
+      </div>
+
+      <div id="alcove-stack" class="flex flex-wrap gap-1.5 pt-1"></div>
+    </div>
+
+    <div class="px-5 sm:px-6 py-4 border-t border-[var(--rule-hairline)] flex flex-wrap items-center justify-between gap-3 bg-[rgba(2,7,10,0.45)]">
+      <a
+        id="alcove-repo-link"
+        href={AI_PROJECTS[0].repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="basin-btn basin-btn-primary"
+      >
+        Open Repository ↗
+      </a>
+      <button
+        type="button"
+        id="alcove-next-btn"
+        class="basin-btn basin-btn-ghost font-mono-spec text-xs uppercase"
+      >
+        Next Portal →
+      </button>
+    </div>
+  </div>
+</dialog>

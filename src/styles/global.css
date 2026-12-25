@@ -1,241 +1,48 @@
 @import "tailwindcss";
-@import "./frutiger-aero.css";
+@import "./pool-ui.css";
 
 @layer base {
-  :root,
-  html[data-liminal-mode="atrium"] {
-    --ink-primary: #091e36;
-    --ink-secondary: #23415f;
-    --cobalt-deep: #035388;
-    --cobalt-mid: #0768a6;
-    --accent-link: #035388;
-    --sky-border: #6ab5e8;
-    --bezel-border: #5aa9e2;
-    --inner-border: #8cc7ef;
-    --divider-line: #cbe5fa;
-    --pearl-surface: #ffffff;
-    --ice-surface: #f2f9ff;
-    --plate-top: #ffffff;
-    --plate-mid-a: #f9fcff;
-    --plate-mid-b: #f0f8ff;
-    --plate-bottom: #fafdff;
-    --titlebar-top: #f4faff;
-    --titlebar-mid-a: #d7edfd;
-    --titlebar-mid-b: #c3e3fb;
-    --titlebar-bottom: #dff1fe;
-    --stage-a: #e6f5ff;
-    --stage-b: #d2ecfd;
-    --stage-c: #dcfce7;
-    --stage-border: #7cc2f2;
-    --chip-ink: #075985;
-    --chip-top: #f4faff;
-    --chip-bottom: #e0f2fe;
-    --chip-border: #59a5dc;
-    --eco-top: #198744;
-    --eco-mid: #157a3c;
-    --eco-deep: #116932;
-    --eco-floor: #0e5c2b;
-    --eco-border: #0b4a22;
-    --cobalt-top: #0972b5;
-    --cobalt-floor: #024470;
-    --cobalt-border: #02385e;
-    --canvas-base: #dff2fe;
-    --canvas-radial: #bae6fd;
-    --canvas-radial-mid: rgba(186, 230, 253, 0.35);
-    --canvas-grad-1: #d8effe;
-    --canvas-grad-2: #eef8ff;
-    --canvas-grad-3: #f5fbff;
-    --canvas-grad-4: #e2f5ea;
-    --ribbon-a-1: #38bdf8;
-    --ribbon-a-2: #ffffff;
-    --ribbon-a-3: #4ade80;
-    --ribbon-b-1: #0ea5e9;
-    --ribbon-b-2: #bae6fd;
-    --ribbon-b-3: #86efac;
-    --sheen-from: #38bdf8;
-    --sheen-via: #22c55e;
-    --sheen-to: #38bdf8;
-    --orb-tint-a: rgba(74, 222, 128, 0.58);
-    --orb-tint-b: rgba(56, 189, 248, 0.3);
-    --orb-tint-c: rgba(3, 105, 161, 0.18);
-    --orb-tint-d: rgba(3, 83, 136, 0.36);
-    --horizon-band-a: #38bdf8;
-    --horizon-band-b: #0ea5e9;
-    --horizon-band-c: #4ade80;
-    --meadow-back-a: #22c55e;
-    --meadow-back-b: #15803d;
-    --meadow-front-a: #4ade80;
-    --meadow-front-b: #bbf7d0;
-    --dialog-border: #3c8ec9;
-    --dialog-bottom: #f4faff;
-    --backdrop-tint: rgba(9, 30, 54, 0.56);
-    --dot-accent: #0284c7;
+  :root {
+    --abyss: #02070a;
+    --surface-glass: rgba(6, 20, 26, 0.88);
+    --surface-solid: #06141a;
+    --surface-badge: rgba(11, 35, 44, 0.86);
+    --surface-elevated: rgba(12, 34, 43, 0.92);
+    --ink-primary: #eaf6f8;
+    --ink-secondary: #a8cbd4;
+    --ink-muted: #7fa7b3;
+    --accent-aqua: #7ce0ec;
+    --accent-ink: #05141b;
+    --rule-hairline: rgba(124, 224, 236, 0.22);
+    --rule-strong: rgba(124, 224, 236, 0.42);
     --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
     --font-sans: 'Fira Sans', 'Segoe UI', Frutiger, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
   }
 
-  html[data-liminal-mode="poolrooms"] {
-    --ink-primary: #072630;
-    --ink-secondary: #1e4b59;
-    --cobalt-deep: #0b5a6f;
-    --cobalt-mid: #0e6f88;
-    --accent-link: #0b5a6f;
-    --sky-border: #59b4c4;
-    --bezel-border: #4ea9ba;
-    --inner-border: #87d0dc;
-    --divider-line: #c4e7ed;
-    --plate-top: #ffffff;
-    --plate-mid-a: #f7fdff;
-    --plate-mid-b: #eaf8fa;
-    --plate-bottom: #f6fcfd;
-    --titlebar-top: #f2fbfc;
-    --titlebar-mid-a: #d2eef2;
-    --titlebar-mid-b: #bde4eb;
-    --titlebar-bottom: #daf2f6;
-    --stage-a: #effbfd;
-    --stage-b: #d0eff3;
-    --stage-c: #dff4f7;
-    --stage-border: #6bc0cf;
-    --chip-ink: #0a4e60;
-    --chip-top: #f3fbfc;
-    --chip-bottom: #d8f0f4;
-    --chip-border: #52a9b9;
-    --eco-top: #0f766e;
-    --eco-mid: #0d6861;
-    --eco-deep: #0a5852;
-    --eco-floor: #084843;
-    --eco-border: #063834;
-    --cobalt-top: #0f768f;
-    --cobalt-floor: #084757;
-    --cobalt-border: #063845;
-    --canvas-base: #d8f1f5;
-    --canvas-radial: #b0e5ed;
-    --canvas-radial-mid: rgba(176, 229, 237, 0.36);
-    --canvas-grad-1: #d4eff3;
-    --canvas-grad-2: #edf9fb;
-    --canvas-grad-3: #f4fcfd;
-    --canvas-grad-4: #d8f0f2;
-    --ribbon-a-1: #22d3ee;
-    --ribbon-a-2: #ffffff;
-    --ribbon-a-3: #5eead4;
-    --ribbon-b-1: #06b6d4;
-    --ribbon-b-2: #cffafe;
-    --ribbon-b-3: #99f6e4;
-    --sheen-from: #22d3ee;
-    --sheen-via: #14b8a6;
-    --sheen-to: #22d3ee;
-    --orb-tint-a: rgba(94, 234, 212, 0.56);
-    --orb-tint-b: rgba(34, 211, 238, 0.32);
-    --orb-tint-c: rgba(14, 116, 144, 0.18);
-    --orb-tint-d: rgba(11, 90, 111, 0.36);
-    --horizon-band-a: #22d3ee;
-    --horizon-band-b: #0891b2;
-    --horizon-band-c: #5eead4;
-    --meadow-back-a: #14b8a6;
-    --meadow-back-b: #0f766e;
-    --meadow-front-a: #67e8f9;
-    --meadow-front-b: #cffafe;
-    --dialog-border: #3a97a8;
-    --dialog-bottom: #eff9fb;
-    --backdrop-tint: rgba(7, 38, 48, 0.56);
-    --dot-accent: #0e7490;
-  }
-
-  html[data-liminal-mode="solarium"] {
-    --ink-primary: #1c241b;
-    --ink-secondary: #3f4b3d;
-    --cobalt-deep: #245263;
-    --cobalt-mid: #2a6073;
-    --accent-link: #1f5c3f;
-    --sky-border: #9cb3a0;
-    --bezel-border: #8fa994;
-    --inner-border: #bfd0c0;
-    --divider-line: #d8e2d4;
-    --plate-top: #fffdf9;
-    --plate-mid-a: #fbf8f1;
-    --plate-mid-b: #f2f1e8;
-    --plate-bottom: #faf8f2;
-    --titlebar-top: #fbf8f0;
-    --titlebar-mid-a: #e8e5d7;
-    --titlebar-mid-b: #dcdbc8;
-    --titlebar-bottom: #ecebe0;
-    --stage-a: #faf6eb;
-    --stage-b: #e6efe6;
-    --stage-c: #dfecdf;
-    --stage-border: #92b098;
-    --chip-ink: #1e4d3a;
-    --chip-top: #f8faf5;
-    --chip-bottom: #e5eee6;
-    --chip-border: #7da286;
-    --eco-top: #1d6b43;
-    --eco-mid: #175c39;
-    --eco-deep: #134d2f;
-    --eco-floor: #0f3f26;
-    --eco-border: #0a301d;
-    --cobalt-top: #2f6c7c;
-    --cobalt-floor: #1c434d;
-    --cobalt-border: #14343c;
-    --canvas-base: #f2ede1;
-    --canvas-radial: #e9e0c8;
-    --canvas-radial-mid: rgba(233, 224, 200, 0.42);
-    --canvas-grad-1: #efe7d4;
-    --canvas-grad-2: #f7f4eb;
-    --canvas-grad-3: #f6f7f1;
-    --canvas-grad-4: #dfeadd;
-    --ribbon-a-1: #93c5ba;
-    --ribbon-a-2: #fffaf0;
-    --ribbon-a-3: #a7c99f;
-    --ribbon-b-1: #d4c49a;
-    --ribbon-b-2: #f5efe0;
-    --ribbon-b-3: #b7d7bc;
-    --sheen-from: #6ca699;
-    --sheen-via: #4f8c5e;
-    --sheen-to: #b8a374;
-    --orb-tint-a: rgba(167, 201, 159, 0.54);
-    --orb-tint-b: rgba(147, 197, 186, 0.34);
-    --orb-tint-c: rgba(79, 140, 94, 0.18);
-    --orb-tint-d: rgba(36, 82, 99, 0.32);
-    --horizon-band-a: #8ebcb3;
-    --horizon-band-b: #5c9699;
-    --horizon-band-c: #98be8c;
-    --meadow-back-a: #689f72;
-    --meadow-back-b: #3d6d47;
-    --meadow-front-a: #9ac39c;
-    --meadow-front-b: #d9ebd8;
-    --dialog-border: #6f947c;
-    --dialog-bottom: #f4f3eb;
-    --backdrop-tint: rgba(28, 36, 27, 0.54);
-    --dot-accent: #2a6073;
-  }
-
   html {
     font-family: var(--font-sans);
     color: var(--ink-primary);
-    background-color: var(--canvas-base);
-    background-image:
-      radial-gradient(ellipse 90% 52% at 50% -6%, var(--canvas-radial) 0%, var(--canvas-radial-mid) 55%, transparent 80%),
-      linear-gradient(180deg, var(--canvas-grad-1) 0%, var(--canvas-grad-2) 38%, var(--canvas-grad-3) 72%, var(--canvas-grad-4) 100%);
-    scroll-padding-top: 4rem;
+    background-color: var(--abyss);
     overflow-x: clip;
+    color-scheme: dark;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
+    background-color: var(--abyss);
     overflow-x: clip;
-    background: transparent;
     -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
-    outline: 3px solid var(--cobalt-deep);
+    outline: 2px solid var(--accent-aqua);
     outline-offset: 3px;
-    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.95);
   }
 
   ::selection {
-    background-color: var(--cobalt-deep);
-    color: #ffffff;
+    background-color: var(--accent-aqua);
+    color: var(--accent-ink);
   }
 }

@@ -1,0 +1,186 @@
+---
+import { AI_PROJECTS, DESIGN_REFERENCES, PROFILE, STACK_ROWS } from '../data/portfolio';
+---
+
+<dialog
+  id="index-dialog"
+  closedby="any"
+  aria-labelledby="index-dialog-title"
+  class="index-dialog"
+>
+  <div class="index-sheet">
+    <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-3 border-b border-[var(--rule-hairline)]">
+      <div>
+        <p class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+          Directory · Endless Basin
+        </p>
+        <h2 id="index-dialog-title" class="font-display text-2xl font-medium text-[var(--ink-primary)]">
+          Index
+        </h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="basin-btn basin-btn-ghost !px-3.5 !text-xs font-mono-spec uppercase">
+          Close
+        </button>
+      </form>
+    </div>
+
+    <div class="p-5 sm:p-6 space-y-6 overflow-y-auto">
+      <!-- Identity strip -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--rule-hairline)]">
+        <div class="flex items-center gap-3.5">
+          <picture class="shrink-0">
+            <source srcset={PROFILE.avatarWebp} type="image/webp" />
+            <img
+              src={PROFILE.avatarFallback}
+              alt={`Profile picture of ${PROFILE.fullName}`}
+              width="56"
+              height="56"
+              decoding="async"
+              class="w-14 h-14 rounded-lg object-cover border border-[var(--rule-strong)]"
+            />
+          </picture>
+          <div>
+            <p class="font-display text-xl font-medium text-[var(--ink-primary)] leading-tight">
+              {PROFILE.fullName}
+            </p>
+            <p class="font-mono-spec text-xs text-[var(--ink-secondary)] mt-0.5">
+              {PROFILE.role} · {PROFILE.location} · {PROFILE.shortInstitution}
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="basin-btn basin-btn-primary !text-xs !px-3.5"
+          >
+            GitHub
+          </a>
+          <button
+            type="button"
+            data-jump-depth="1"
+            class="basin-btn basin-btn-ghost !text-xs !px-3.5 font-mono-spec uppercase"
+          >
+            Deep End
+          </button>
+        </div>
+      </section>
+
+      <!-- Three verified non-CV repositories -->
+      <section class="space-y-3" aria-label="Repositories">
+        <p class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+          01 / Repositories
+        </p>
+        <div class="divide-y divide-[var(--rule-hairline)] border-y border-[var(--rule-hairline)]">
+          {
+            AI_PROJECTS.map((project) => (
+              <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex items-center gap-2 font-mono-spec text-[0.7rem] text-[var(--accent-aqua)]">
+                    <span>{project.code}</span>
+                    <span class="text-[var(--ink-muted)]">·</span>
+                    <span class="text-[var(--ink-secondary)]">{project.depthMeters.toFixed(1)} m</span>
+                    <span class="text-[var(--ink-muted)]">·</span>
+                    <span class="text-[var(--ink-secondary)]">{project.category}</span>
+                  </div>
+                  <div class="font-display text-xl font-medium text-[var(--ink-primary)]">
+                    {project.name}
+                  </div>
+                  <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-index-inspect={project.id}
+                    class="basin-btn basin-btn-ghost !text-xs !px-3 font-mono-spec uppercase"
+                  >
+                    Inspect
+                  </button>
+                  <button
+                    type="button"
+                    data-jump-depth={String(project.depthProgress)}
+                    class="basin-btn basin-btn-ghost !text-xs !px-3 font-mono-spec uppercase"
+                  >
+                    Go
+                  </button>
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="basin-btn basin-btn-ghost !text-xs !px-3 font-mono-spec uppercase"
+                  >
+                    Repo ↗
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Core Stack -->
+      <section class="space-y-3" aria-label="Technical stack">
+        <p class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+          02 / Stack
+        </p>
+        <dl class="space-y-2.5">
+          {
+            STACK_ROWS.map((row) => (
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline">
+                <dt class="sm:col-span-4 text-xs font-medium text-[var(--ink-secondary)]">
+                  {row.label}
+                </dt>
+                <dd class="sm:col-span-8 flex flex-wrap gap-1.5">
+                  {row.items.map((item) => (
+                    <span class="basin-chip">{item}</span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <!-- Spatial Design Notes -->
+      <section class="space-y-2.5 pt-2 border-t border-[var(--rule-hairline)]" aria-label="Spatial notes">
+        <p class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+          03 / Spatial Notes
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {
+            DESIGN_REFERENCES.map((ref) => (
+              <div class="space-y-1">
+                <div class="text-xs font-semibold text-[var(--ink-primary)]">{ref.niche}</div>
+                <div class="font-mono-spec text-[0.68rem] text-[var(--accent-aqua)]">{ref.source}</div>
+                <p class="text-xs text-[var(--ink-secondary)] leading-relaxed">{ref.application}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="pt-3 border-t border-[var(--rule-hairline)] flex items-center justify-between gap-3 text-xs font-mono-spec text-[var(--ink-muted)]">
+        <button
+          type="button"
+          data-jump-depth="0"
+          class="underline underline-offset-4 text-[var(--ink-secondary)] hover:text-[var(--accent-aqua)] cursor-pointer min-h-[44px]"
+        >
+          00.0 m Threshold
+        </button>
+        <a
+          href={PROFILE.portfolioRepoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline underline-offset-4 text-[var(--ink-secondary)] hover:text-[var(--accent-aqua)] inline-flex items-center min-h-[44px]"
+        >
+          portofolio-H ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,499 @@
+---
+import { AI_PROJECTS, PROFILE, STACK_ROWS } from '../data/portfolio';
+
+const coreChips = STACK_ROWS.flatMap((row) => row.items).slice(0, 8);
+---
+
+<!-- Fixed Full-Viewport 3D Liminal Pool Stage -->
+<div class="pool-stage" aria-hidden="true">
+  <canvas id="pool-canvas"></canvas>
+  <div class="pool-fallback">
+    <img src="/images/poolroom-stage.webp" alt="" loading="eager" decoding="async" />
+    <div class="pool-fallback-vignette"></div>
+  </div>
+</div>
+
+<div class="pool-vignette" aria-hidden="true"></div>
+
+<!-- Minimal Corner HUD: Zero personal info on initial arrival -->
+<header class="pool-hud">
+  <button
+    type="button"
+    id="sound-toggle-btn"
+    aria-pressed="false"
+    aria-label="Toggle pool ambient sound"
+    class="hud-pill"
+    data-sound-ready="false"
+    hidden
+  >
+    <span id="sound-toggle-label">Sound: Off</span>
+  </button>
+
+  <div id="depth-gauge" class="depth-gauge" aria-live="off">
+    <span id="depth-readout">00.0 m</span>
+    <span class="depth-rail" aria-hidden="true">
+      <span id="depth-fill" class="depth-fill"></span>
+    </span>
+    <span class="hidden sm:inline">42.0 m</span>
+  </div>
+
+  <button
+    type="button"
+    id="open-index-btn"
+    aria-haspopup="dialog"
+    aria-controls="index-dialog"
+    class="hud-pill ml-auto"
+  >
+    <span>Index</span>
+  </button>
+</header>
+
+<!-- Bottom threshold cue (fades out once visitor begins wading forward) -->
+<div id="entry-cue" class="entry-cue" aria-hidden="true">
+  <span class="entry-cue-label hidden sm:inline">Scroll to enter · Click water</span>
+  <span class="entry-cue-label sm:hidden">Swipe up to enter · Tap water</span>
+  <span class="entry-cue-line"></span>
+</div>
+
+<!-- Diegetic floating plaques tracked to 3D corridor alcove arches -->
+<div class="portal-layer" aria-label="Interactive repository portals">
+  {
+    AI_PROJECTS.map((project) => (
+      <button
+        type="button"
+        class="portal-plaque"
+        data-portal-id={project.id}
+        aria-haspopup="dialog"
+        aria-controls="alcove-drawer"
+      >
+        <div class="portal-plaque-code">
+          {project.code} · {project.depthMeters.toFixed(1)} m
+        </div>
+        <div class="portal-plaque-name">{project.name}</div>
+        <div class="portal-plaque-tag">{project.tagline}</div>
+        <div class="portal-plaque-action">
+          <span>Inspect</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </button>
+    ))
+  }
+</div>
+
+<!-- Deep End identity reveal (emerges only near 100% corridor depth) -->
+<section
+  id="deep-end"
+  class="deep-end-layer"
+  aria-label="Identity and contact"
+  aria-hidden="true"
+>
+  <div class="deep-end-panel space-y-5">
+    <div class="flex items-center justify-between gap-2 font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+      <span>42.0 m · Deep End</span>
+      <span id="deep-end-clock">15:00 WIB</span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <picture class="shrink-0">
+        <source srcset={PROFILE.avatarWebp} type="image/webp" />
+        <img
+          src={PROFILE.avatarFallback}
+          alt={`Profile picture of ${PROFILE.fullName}`}
+          width="68"
+          height="68"
+          decoding="async"
+          class="w-[68px] h-[68px] rounded-xl object-cover border border-[var(--rule-strong)] block"
+        />
+      </picture>
+
+      <div class="min-w-0">
+        <h1 class="font-display text-3xl sm:text-4xl font-medium text-[var(--ink-primary)] leading-tight">
+          {PROFILE.fullName}
+        </h1>
+        <p class="font-mono-spec text-xs text-[var(--ink-secondary)] mt-1">
+          {PROFILE.role} · {PROFILE.location} · {PROFILE.coordinates}
+        </p>
+      </div>
+    </div>
+
+    <p class="text-[0.96rem] leading-relaxed text-[var(--ink-secondary)]">
+      {PROFILE.bio}
+    </p>
+
+    <div class="flex flex-wrap gap-1.5">
+      {coreChips.map((tech) => <span class="basin-chip">{tech}</span>)}
+    </div>
+
+    <hr class="basin-rule" />
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a
+          href={PROFILE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="basin-btn basin-btn-primary"
+        >
+          GitHub
+        </a>
+        <button
+          type="button"
+          id="copy-github-btn"
+          data-copy-url={PROFILE.githubUrl}
+          class="basin-btn basin-btn-ghost"
+        >
+          Copy link
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="surface-return-btn"
+        class="basin-btn basin-btn-ghost font-mono-spec text-xs uppercase"
+      >
+        Surface ↑
+      </button>
+    </div>
+
+    <p
+      id="copy-github-status"
+      hidden
+      role="status"
+      aria-live="polite"
+      class="font-mono-spec text-xs text-[var(--accent-aqua)]"
+    ></p>
+  </div>
+</section>
+
+<!-- Scroll track & Reduced-motion / No-WebGL accessible fallback -->
+<main id="corridor-top" class="corridor-track" aria-label="Endless Basin Corridor">
+  <span id="stop-entry" class="corridor-stop" style="top: 0%;"></span>
+  <span id="stop-deep-end" class="corridor-stop" style="top: 98%;"></span>
+
+  <!-- Shown only when WebGL is disabled or prefers-reduced-motion is enabled -->
+  <div class="fallback-nav deep-end-panel space-y-5">
+    <p class="font-mono-spec text-[0.7rem] tracking-widest uppercase text-[var(--accent-aqua)]">
+      00 / Endless Basin · Static Mode
+    </p>
+    <p class="font-display text-3xl font-medium text-[var(--ink-primary)] leading-tight">
+      {PROFILE.fullName}
+    </p>
+    <p class="text-sm text-[var(--ink-secondary)] leading-relaxed">
+      {PROFILE.bio}
+    </p>
+    <div class="space-y-2.5 pt-1">
+      {
+        AI_PROJECTS.map((project) => (
+          <button
+            type="button"
+            data-fallback-inspect={project.id}
+            class="w-full text-left p-3.5 rounded-[10px] border border-[var(--rule-hairline)] bg-[rgba(11,35,44,0.72)] hover:border-[var(--accent-aqua)] cursor-pointer flex items-center justify-between gap-3"
+          >
+            <div>
+              <div class="font-mono-spec text-[0.68rem] text-[var(--accent-aqua)]">{project.code}</div>
+              <div class="font-display text-lg text-[var(--ink-primary)]">{project.name}</div>
+            </div>
+            <span class="font-mono-spec text-xs text-[var(--accent-aqua)]">Inspect →</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="flex flex-wrap gap-2.5 pt-2">
+      <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" class="basin-btn basin-btn-primary">
+        GitHub
+      </a>
+      <button type="button" data-open-index-fallback class="basin-btn basin-btn-ghost font-mono-spec text-xs uppercase">
+        Full Index
+      </button>
+    </div>
+  </div>
+</main>
+
+<script
+  type="application/json"
+  id="basin-projects-json"
+  set:html={JSON.stringify(AI_PROJECTS)}
+/>
+
+<script>
+  import type { AiProject, ProjectId } from '../data/portfolio';
+  import { PoolroomScene, hasWebGLSupport } from '../scene/poolroom';
+
+  const dataEl = document.getElementById('basin-projects-json');
+  const projects: AiProject[] = dataEl?.textContent ? JSON.parse(dataEl.textContent) : [];
+  const projectMap = new Map<ProjectId, AiProject>(projects.map((p) => [p.id, p]));
+
+  const canvas = document.getElementById('pool-canvas') as HTMLCanvasElement | null;
+  const depthGauge = document.getElementById('depth-gauge');
+  const depthReadout = document.getElementById('depth-readout');
+  const depthFill = document.getElementById('depth-fill');
+  const entryCue = document.getElementById('entry-cue');
+  const deepEndEl = document.getElementById('deep-end');
+  const clockEl = document.getElementById('deep-end-clock');
+
+  const indexDialog = document.getElementById('index-dialog') as HTMLDialogElement | null;
+  const alcoveDialog = document.getElementById('alcove-drawer') as HTMLDialogElement | null;
+  const alcoveMeta = document.getElementById('alcove-meta');
+  const alcoveTitle = document.getElementById('alcove-title');
+  const alcoveSummary = document.getElementById('alcove-summary');
+  const alcoveNotes = document.getElementById('alcove-notes');
+  const alcoveHighlights = document.getElementById('alcove-highlights');
+  const alcoveStack = document.getElementById('alcove-stack');
+  const alcoveRepoLink = document.getElementById('alcove-repo-link') as HTMLAnchorElement | null;
+  const alcoveNextBtn = document.getElementById('alcove-next-btn');
+
+  const plaqueMap = new Map<string, HTMLButtonElement>();
+  document.querySelectorAll<HTMLButtonElement>('[data-portal-id]').forEach((btn) => {
+    const id = btn.dataset.portalId;
+    if (id) plaqueMap.set(id, btn);
+  });
+
+  // Live Medan WIB clock for Deep End reveal
+  const wibFormatter = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Jakarta',
+  });
+  function updateClock() {
+    if (clockEl) clockEl.textContent = `${wibFormatter.format(new Date())} WIB`;
+  }
+  updateClock();
+  window.setInterval(updateClock, 60000);
+
+  let activeProjectId: ProjectId = projects[0]?.id ?? 'bludai';
+
+  function openAlcove(id: ProjectId) {
+    const project = projectMap.get(id);
+    if (!project || !alcoveDialog) return;
+    activeProjectId = id;
+
+    if (alcoveMeta) alcoveMeta.textContent = `${project.code} · ${project.category}`;
+    if (alcoveTitle) alcoveTitle.textContent = project.name;
+    if (alcoveSummary) alcoveSummary.textContent = project.summary;
+    if (alcoveRepoLink) alcoveRepoLink.href = project.repoUrl;
+
+    if (alcoveNotes) {
+      alcoveNotes.replaceChildren(
+        ...project.architectureNotes.map((note) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const marker = document.createElement('span');
+          marker.setAttribute('aria-hidden', 'true');
+          marker.className = 'mt-2 w-1.5 h-1.5 rounded-full bg-[var(--accent-aqua)] shrink-0';
+          const text = document.createElement('span');
+          text.textContent = note;
+          li.append(marker, text);
+          return li;
+        })
+      );
+    }
+
+    if (alcoveHighlights) {
+      alcoveHighlights.replaceChildren(
+        ...project.highlights.map((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const marker = document.createElement('span');
+          marker.setAttribute('aria-hidden', 'true');
+          marker.className = 'mt-2 w-1 h-1 rounded-full bg-[var(--ink-muted)] shrink-0';
+          const text = document.createElement('span');
+          text.textContent = item;
+          li.append(marker, text);
+          return li;
+        })
+      );
+    }
+
+    if (alcoveStack) {
+      alcoveStack.replaceChildren(
+        ...project.stack.map((tech) => {
+          const chip = document.createElement('span');
+          chip.className = 'basin-chip';
+          chip.textContent = tech;
+          return chip;
+        })
+      );
+    }
+
+    document.documentElement.dataset.drawerOpen = 'true';
+    window.dispatchEvent(new CustomEvent('basin:alcove-open', { detail: { project } }));
+
+    if (!alcoveDialog.open) {
+      alcoveDialog.showModal();
+    }
+  }
+
+  function scrollToProgress(progress: number) {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({
+      top: Math.round(maxScroll * Math.max(0, Math.min(1, progress))),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
+  alcoveDialog?.addEventListener('close', () => {
+    delete document.documentElement.dataset.drawerOpen;
+  });
+
+  alcoveNextBtn?.addEventListener('click', () => {
+    const idx = projects.findIndex((p) => p.id === activeProjectId);
+    const nextProject = projects[(idx + 1) % projects.length];
+    if (!nextProject) return;
+    scrollToProgress(nextProject.depthProgress);
+    openAlcove(nextProject.id);
+  });
+
+  // Wire portal plaques & fallback buttons
+  plaqueMap.forEach((btn, id) => {
+    btn.addEventListener('click', () => openAlcove(id as ProjectId));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-fallback-inspect]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.fallbackInspect as ProjectId | undefined;
+      if (id) openAlcove(id);
+    });
+  });
+
+  // Wire Index dialog controls
+  const openIndexBtn = document.getElementById('open-index-btn');
+  openIndexBtn?.addEventListener('click', () => indexDialog?.showModal());
+  document.querySelector('[data-open-index-fallback]')?.addEventListener('click', () => indexDialog?.showModal());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-index-inspect]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.indexInspect as ProjectId | undefined;
+      indexDialog?.close();
+      if (id) openAlcove(id);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-jump-depth]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.jumpDepth ?? '0');
+      indexDialog?.close();
+      scrollToProgress(target);
+    });
+  });
+
+  document.getElementById('surface-return-btn')?.addEventListener('click', () => {
+    scrollToProgress(0);
+  });
+
+  // Backdrop click close fallback for browsers without native closedBy support
+  [alcoveDialog, indexDialog].forEach((dlg) => {
+    if (!dlg || 'closedBy' in HTMLDialogElement.prototype) return;
+    dlg.addEventListener('click', (event) => {
+      if (event.target !== dlg) return;
+      const rect = dlg.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) dlg.close();
+    });
+  });
+
+  // Copy profile URL
+  const copyBtn = document.getElementById('copy-github-btn') as HTMLButtonElement | null;
+  const copyStatus = document.getElementById('copy-github-status');
+  copyBtn?.addEventListener('click', async () => {
+    const url = copyBtn.dataset.copyUrl || 'https://github.com/Hansel-vlnt';
+    if (!copyStatus) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyStatus.hidden = false;
+      copyStatus.textContent = `Copied: ${url}`;
+    } catch {
+      copyStatus.hidden = false;
+      copyStatus.textContent = `Copy blocked: ${url}`;
+    }
+  });
+
+  // Boot 3D WebGL corridor or activate static fallback cleanly
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canUseWebGL = !prefersReducedMotion && Boolean(canvas) && hasWebGLSupport();
+
+  if (!canUseWebGL || !canvas) {
+    document.documentElement.dataset.webgl = 'fallback';
+  } else {
+    let scene: PoolroomScene | null = null;
+    try {
+      scene = new PoolroomScene(
+        canvas,
+        projects.map((p) => ({ id: p.id, depthMeters: p.depthMeters, side: p.side })),
+        {
+          onFrame({ progress, depthMeters, portals }) {
+            if (depthGauge) {
+              depthGauge.classList.toggle('is-visible', progress > 0.03);
+            }
+            if (depthReadout) {
+              depthReadout.textContent = `${depthMeters.toFixed(1).padStart(4, '0')} m`;
+            }
+            if (depthFill) {
+              depthFill.style.width = `${(progress * 100).toFixed(1)}%`;
+            }
+            if (entryCue) {
+              entryCue.classList.toggle('is-hidden', progress > 0.045);
+            }
+
+            const deepVisible = progress >= 0.88;
+            if (deepEndEl) {
+              deepEndEl.classList.toggle('is-visible', deepVisible);
+              deepEndEl.setAttribute('aria-hidden', String(!deepVisible));
+            }
+
+            for (const p of portals) {
+              const btn = plaqueMap.get(p.id);
+              if (!btn) continue;
+              if (!p.visible || deepVisible) {
+                btn.classList.remove('is-active');
+                btn.style.opacity = '0';
+                btn.style.transform = 'translate3d(-9999px, -9999px, 0)';
+              } else {
+                btn.classList.add('is-active');
+                btn.style.opacity = p.opacity.toFixed(3);
+                btn.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0) translate(-50%, -50%)`;
+              }
+            }
+          },
+          onWaterRipple(worldX, worldZ) {
+            window.dispatchEvent(new CustomEvent('basin:ripple', { detail: { worldX, worldZ } }));
+          },
+        }
+      );
+
+      const syncScroll = () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scene?.setTargetProgress(window.scrollY / maxScroll);
+      };
+
+      window.addEventListener('scroll', syncScroll, { passive: true });
+      syncScroll();
+
+      // Subtle pointer look parallax on fine-pointer desktops
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        window.addEventListener(
+          'pointermove',
+          (event) => {
+            const nx = (event.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+            const ny = (event.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+            scene?.setLookOffset(nx, ny);
+          },
+          { passive: true }
+        );
+      }
+
+      // Click / tap water surface to cast an expanding ripple
+      canvas.addEventListener('pointerdown', (event) => {
+        scene?.triggerRippleAtScreen(event.clientX, event.clientY);
+      });
+
+      window.addEventListener('beforeunload', () => scene?.dispose());
+    } catch {
+      document.documentElement.dataset.webgl = 'fallback';
+    }
+  }
+</script>

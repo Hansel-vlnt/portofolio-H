@@ -1,0 +1,517 @@
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono);
+}
+
+/* Full-viewport fixed 3D WebGL stage */
+.pool-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100dvh;
+  background-color: var(--abyss);
+  overflow: hidden;
+  transition: filter 0.3s ease;
+}
+
+html[data-drawer-open="true"] .pool-stage {
+  filter: brightness(0.68);
+}
+
+#pool-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+/* Fallback static liminal pool corridor when WebGL is unavailable or reduced motion is active */
+.pool-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 44%, rgba(2, 7, 10, 0.92) 0%, rgba(2, 7, 10, 0.45) 56%, rgba(2, 7, 10, 0.88) 100%),
+    linear-gradient(180deg, rgba(2, 7, 10, 0.35) 0%, rgba(2, 7, 10, 0.85) 100%);
+}
+
+.pool-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  filter: saturate(0.75) brightness(0.65);
+}
+
+.pool-fallback-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, #02070a 0%, rgba(2, 7, 10, 0.4) 44%, rgba(2, 7, 10, 0.92) 100%);
+}
+
+html[data-webgl="fallback"] .pool-fallback {
+  display: block;
+}
+
+html[data-webgl="fallback"] #pool-canvas {
+  display: none;
+}
+
+/* Subtle vignette framing the edges without obscuring foreground ceramic tiles */
+.pool-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 86% 80% at 50% 48%,
+    transparent 52%,
+    rgba(2, 7, 10, 0.54) 100%
+  );
+}
+
+/* Native vertical scroll track driving 3D camera travel smoothly on desktop & mobile */
+.corridor-track {
+  position: relative;
+  z-index: 2;
+  height: 520vh;
+  pointer-events: none;
+}
+
+.corridor-stop {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Minimal floating corner HUD */
+.pool-hud {
+  position: fixed;
+  top: 0;
+  inset-x: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: max(0.9rem, env(safe-area-inset-top)) 1.15rem 0.75rem;
+  pointer-events: none;
+}
+
+.pool-hud > * {
+  pointer-events: auto;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  background: var(--surface-badge);
+  border: 1px solid var(--rule-hairline);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hud-pill:hover {
+  border-color: var(--rule-strong);
+  background: rgba(11, 35, 44, 0.96);
+  color: var(--accent-aqua);
+}
+
+.hud-pill[aria-pressed="true"] {
+  border-color: var(--accent-aqua);
+  color: var(--accent-aqua);
+}
+
+/* Center depth gauge fades in softly once user moves past entry threshold */
+.depth-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  background: rgba(6, 20, 26, 0.76);
+  border: 1px solid var(--rule-hairline);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.depth-gauge.is-visible {
+  opacity: 1;
+}
+
+.depth-rail {
+  position: relative;
+  width: 84px;
+  height: 2px;
+  background: rgba(124, 224, 236, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.depth-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--accent-aqua);
+}
+
+@media (max-width: 640px) {
+  .depth-rail {
+    width: 46px;
+  }
+}
+
+/* Entry bottom cue visible only at 0% threshold */
+.entry-cue {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  background: rgba(6, 20, 26, 0.72);
+  border: 1px solid var(--rule-hairline);
+  color: var(--ink-primary);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.entry-cue.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+}
+
+.entry-cue-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.entry-cue-line {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(180deg, var(--accent-aqua) 0%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cue-pulse {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scaleY(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  .entry-cue-line {
+    transform-origin: top;
+    animation: cue-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+/* Diegetic floating portal plaques anchored to 3D corridor alcoves */
+.portal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.portal-plaque {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(256px, calc(100vw - 2.5rem));
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--ink-primary);
+  background: var(--surface-badge);
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translate3d(-9999px, -9999px, 0);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.portal-plaque.is-active {
+  pointer-events: auto;
+}
+
+.portal-plaque:hover {
+  border-color: var(--accent-aqua);
+  background: var(--surface-elevated);
+}
+
+.portal-plaque-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-aqua);
+}
+
+.portal-plaque-name {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.portal-plaque-tag {
+  margin-top: 0.22rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.portal-plaque-action {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-aqua);
+}
+
+/* Deep End identity threshold revealed near 100% depth */
+.deep-end-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1.25rem 2rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deep-end-layer.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.deep-end-panel {
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  padding: 1.5rem 1.6rem;
+  border-radius: 14px;
+  background: var(--surface-glass);
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.85);
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .deep-end-panel,
+  .alcove-sheet,
+  .index-sheet {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* Reusable dark-pool architectural buttons & chips */
+.basin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.basin-btn:active {
+  transform: translateY(1px);
+}
+
+.basin-btn-primary {
+  background: var(--accent-aqua);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-aqua);
+}
+
+.basin-btn-primary:hover {
+  background: #9cebf4;
+  border-color: #9cebf4;
+}
+
+.basin-btn-ghost {
+  background: rgba(11, 35, 44, 0.72);
+  color: var(--ink-primary);
+  border: 1px solid var(--rule-hairline);
+}
+
+.basin-btn-ghost:hover {
+  border-color: var(--rule-strong);
+  color: var(--accent-aqua);
+}
+
+.basin-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  background: rgba(11, 35, 44, 0.72);
+  border: 1px solid var(--rule-hairline);
+}
+
+.basin-rule {
+  height: 1px;
+  background: var(--rule-hairline);
+  border: 0;
+}
+
+/* Native <dialog> Alcove Drawer (Right sheet desktop / Bottom sheet mobile) */
+dialog.alcove-dialog {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(520px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: transparent;
+  border: 0;
+  color: var(--ink-primary);
+  overflow: visible;
+}
+
+dialog.alcove-dialog::backdrop {
+  background: rgba(2, 7, 10, 0.64);
+}
+
+.alcove-sheet {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-glass);
+  border-left: 1px solid var(--rule-hairline);
+  box-shadow: -20px 0 48px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 768px) {
+  dialog.alcove-dialog {
+    margin: auto 0 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 86dvh;
+  }
+
+  .alcove-sheet {
+    max-height: 86dvh;
+    border-left: 0;
+    border-top: 1px solid var(--rule-strong);
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+/* Native <dialog> Accessible Index Overlay */
+dialog.index-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(680px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2.5rem);
+  background: transparent;
+  border: 0;
+  color: var(--ink-primary);
+}
+
+dialog.index-dialog::backdrop {
+  background: rgba(2, 7, 10, 0.76);
+}
+
+.index-sheet {
+  max-height: calc(100dvh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--surface-glass);
+  border: 1px solid var(--rule-hairline);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+/* Reduced-motion / fallback accessible dock along bottom */
+.fallback-nav {
+  display: none;
+}
+
+html[data-webgl="fallback"] .corridor-track {
+  height: auto;
+  min-height: 100dvh;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.25rem 3rem;
+}
+
+html[data-webgl="fallback"] .entry-cue,
+html[data-webgl="fallback"] .depth-gauge,
+html[data-webgl="fallback"] .portal-layer,
+html[data-webgl="fallback"] .deep-end-layer {
+  display: none;
+}
+
+html[data-webgl="fallback"] .fallback-nav {
+  display: block;
+  width: min(580px, 100%);
+}
