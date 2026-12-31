@@ -1,4 +1,4 @@
-# DESIGN.md: The Endless Basin (3D Liminal Poolroom × AI Engineering)
+# DESIGN.md: The Endless Basin (3D Liminal Poolroom x AI Engineering)
 
 ## Identity & Character
 - **Owner:** Hansel Valent Evanthe (`@Hansel-vlnt`), AI Engineer, Universitas Negeri Medan (UNIMED).
@@ -20,10 +20,15 @@
 - **Aqua Accent (`--accent-aqua`):** `#7CE0EC` (`13.24:1`)
 - **CTA Button Ink (`--accent-ink`):** `#05141B` (`12.23:1` on `#7CE0EC`)
 
-## Real-Time 3D & Performance Discipline
+## Real-Time 3D Runtime (Current Live)
 - **Procedural Geometry + GLSL (`src/scene/`):** Built directly on `OGL` (`~24 KB` gzipped client engine) with zero heavy 3D framework overhead and zero runtime texture downloads. Eleven modular vaulted bays recycle seamlessly ahead of the camera while exponential fog (`FogExp2`) absorbs the horizon into `#02070A`.
 - **Mobile GPU & Fallback Safety:** Adaptive DPR governor (`1.25` -> `0.85` on touch devices), `visibilitychange` loop pause, `prefers-reduced-motion` and no-WebGL static fallback (`public/images/poolroom-stage.webp`), and self-hosted avatar (`public/images/avatar.webp` + `avatar.jpg`).
 - **Opt-In Spatial Audio (`src/scene/audio.ts`):** Pure Web Audio API filtered pink-noise pool bed, procedural tiled-hall reverb impulse, and tap-to-ripple water droplet synthesis; starts strictly muted until user click.
+
+## Planned 3D Upgrade (Blender Cycles + Three.js, Staged)
+- **Scripts Staged (Not Yet Run):** `scripts/generate-tile-pbr.mjs` (seamless `1024x1024` ceramic PBR maps) and `blender/build_poolroom.py` (6.0 m modular vaulted bay with beveled arches, bullnose coping, stainless-steel pool ladders, recessed skylight mullions, bulkhead sconces, Cycles GI bake onto `UVMap_LM`, and `poolroom-bay.glb` export).
+- **Planned Runtime:** Migrate `src/scene/` from `OGL` to `Three.js` with `GLTFLoader`, half-resolution adaptive planar mirror water reflections, `ACESFilmicToneMapping`, and desktop-only selective `UnrealBloomPass` (bypassed on touch/mobile).
+- **Asset Budget Defaults:** `1024x1024` ceramic PBR maps and baked GI lightmap compressed to WebP to keep mobile load times tight.
 
 ## Strict Repository Scope (Non-CV Interactive Systems)
 1. **EXP-01 `Bludai`** (`9.3 m`): Hierarchical LangGraph multi-agent runtime with live DAG `Send()` fan-out and 3-color DFS cycle validation simulator.
